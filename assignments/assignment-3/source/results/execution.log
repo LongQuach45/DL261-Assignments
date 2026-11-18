@@ -1,14 +1,16 @@
 START extract
 W1119 00:35:37.718000 52262 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
-Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 8744.14it/s]
-[transformers] [1mDistilBertModel LOAD REPORT[0m from: distilbert/distilbert-base-uncased
-Key                     | Status     |  | 
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 8744.14it/s]
+[transformers] DistilBertModel LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     |  |
 ------------------------+------------+--+-
-vocab_layer_norm.bias   | UNEXPECTED |  | 
-vocab_layer_norm.weight | UNEXPECTED |  | 
-vocab_transform.weight  | UNEXPECTED |  | 
-vocab_projector.bias    | UNEXPECTED |  | 
-vocab_transform.bias    | UNEXPECTED |  | 
+vocab_layer_norm.bias   | UNEXPECTED |  |
+vocab_layer_norm.weight | UNEXPECTED |  |
+vocab_transform.weight  | UNEXPECTED |  |
+vocab_projector.bias    | UNEXPECTED |  |
+vocab_transform.bias    | UNEXPECTED |  |
 
 Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
@@ -329,15 +331,17 @@ START evaluate
 COMPLETE evaluate
 START analyze
 W1119 00:38:27.119000 59095 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
-Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 8268.39it/s]
-[transformers] [1mDistilBertModel LOAD REPORT[0m from: distilbert/distilbert-base-uncased
-Key                     | Status     |  | 
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 8268.39it/s]
+[transformers] DistilBertModel LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     |  |
 ------------------------+------------+--+-
-vocab_layer_norm.weight | UNEXPECTED |  | 
-vocab_layer_norm.bias   | UNEXPECTED |  | 
-vocab_projector.bias    | UNEXPECTED |  | 
-vocab_transform.weight  | UNEXPECTED |  | 
-vocab_transform.bias    | UNEXPECTED |  | 
+vocab_layer_norm.weight | UNEXPECTED |  |
+vocab_layer_norm.bias   | UNEXPECTED |  |
+vocab_projector.bias    | UNEXPECTED |  |
+vocab_transform.weight  | UNEXPECTED |  |
+vocab_transform.bias    | UNEXPECTED |  |
 
 Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.

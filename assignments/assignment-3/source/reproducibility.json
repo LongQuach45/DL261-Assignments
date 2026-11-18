@@ -150,7 +150,8 @@
     "analysis_source_sha256": "a2c7c308a4e60c30540e5ba5a1547b69cd129be8801ea17d3133e8b75815eb39",
     "qualitative_selection": "Three agreement cases plus three text-rescue and three image-rescue cases where available; deterministic test ID order",
     "feature_cache_sha256": "0f862f3149badcc4a2d22a7bf57893c267ee748673948ee7d1f9283373094156",
-    "feature_cache_path": "cache/a43b4df5c26c802d5fca57bf3ccd7befefc8d2dc3d2ab30a7d64d5aa81ffcd70.pt"
+    "feature_cache_path": "cache/a43b4df5c26c802d5fca57bf3ccd7befefc8d2dc3d2ab30a7d64d5aa81ffcd70.pt",
+    "execution_log_format": "Plain-text copy of the full execution log; terminal formatting and trailing whitespace normalized, no measurements altered"
   },
   "recorded_on": "2026-11-19"
 }

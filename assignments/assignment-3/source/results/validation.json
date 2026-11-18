@@ -26,5 +26,7 @@
     "Slides",
     "All-member YouTube presentation",
     "LMS submission"
-  ]
+  ],
+  "whitespace_check": "Passed for the complete A3 change range; CSV bytes/CRLF preserved with scoped attributes",
+  "tracked_manifest_bytes_match_measured_manifest": true
 }
