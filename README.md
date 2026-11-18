@@ -23,7 +23,7 @@ npm run verify
 ├── assignments/
 │   ├── assignment-1/     # Fashion-MNIST architecture comparison
 │   ├── assignment-2/     # Food-101 specialized image classification
-│   └── assignment-3/     # ABO image–text M1 proposal; approval pending
+│   └── assignment-3/     # ABO image–text classification and controlled fusion experiments
 ├── config/deliverables.yml
 ├── src/                  # Astro pages, components, metadata, and styles
 ├── scripts/check-handbook.mjs
@@ -43,7 +43,8 @@ Each completed assignment contains its own installation, data preparation, train
 - [Assignment 1 source README](assignments/assignment-1/source/README.md)
 - [Assignment 2 source README](assignments/assignment-2/source/README.md)
 - [Assignment 2 Dataset Proposal](assignments/assignment-2/proposal/dataset.md)
-- [Assignment 3 Dataset Proposal](assignments/assignment-3/proposal/dataset.md) — pending instructor approval
+- [Assignment 3 source README](assignments/assignment-3/source/README.md)
+- [Assignment 3 Dataset Proposal](assignments/assignment-3/proposal/dataset.md) — approved
 
 ## AI Usage
 

@@ -96,6 +96,10 @@ Hypotheses, changed/fixed factors and decision criteria follow proposal section 
 
 ## Recorded outputs
 
+Final media-validated scope: **5,851 pairs**, split **4,642 / 512 / 697**, with five classes and disjoint family groups. All 15 measured runs finished. Seed-42 gated fusion achieves **98.71% accuracy / 93.99% macro-F1**; fixed gating has the higher three-seed mean macro-F1 (**93.97%** versus **93.39%**). Adaptive gating therefore has no demonstrated benefit in this study.
+
+Read [experimental findings and limitations](results/DISCUSSION.md) and the [handbook completion check](results/handbook_check.json). The latter lists outstanding group deliverables; it does not label the entire M3 submission complete.
+
 - `comparison_summary.csv`: seed-42 comparison with validation/test metrics, parameters, head training and latency.
 - `comparison_runs.csv`, `comparison_aggregate.csv`: all seeds and mean/sample standard deviation; never choose a seed using test results.
 - `runs/<run_id>/`: epoch history, provenance, checkpoint hash, test predictions/probabilities and per-class metrics.
@@ -104,6 +108,10 @@ Hypotheses, changed/fixed factors and decision criteria follow proposal section 
 - `modality_removal_diagnostics.csv`: inference interventions, separate from trained unimodal baselines. Gated heads bypass the removed branch; both absent means abstain.
 - `compute_summary.csv`: synchronized warm-up timing of encoders/head and end-to-end cached-disk decode, preprocessing, tokenization and transfer; network downloads excluded.
 - EDA, curves, confusion matrices, three-tier predictions and modality-interaction grids are PNG figures with source-image attribution.
+- `error_taxonomy_<model>.csv`: reproducible swatch-title, other seating and remaining confusion groups; interpretations and improvement ideas are in `DISCUSSION.md`.
+- `test-results.xml`, `browser-check.json`, `handbook_check.json`, and `execution.log`: verification and full measured-pipeline execution records.
+
+Reconcile all final artifacts independently with `python verify_results.py`. Browser checks cover the local production build; public deployment remains a separate step.
 
 Feature extraction is a shared cost, reported separately from head training. MPS live allocation is not peak VRAM; unsupported allocator peaks remain null. Unified memory differs from dedicated GPU memory. MPS results can differ numerically across devices/runtime versions despite seeding.
 

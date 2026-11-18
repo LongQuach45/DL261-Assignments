@@ -1,0 +1,19 @@
+{
+  "Model": "gated",
+  "Seed": 42,
+  "Run_ID": "gated_seed42_ae05f0b8c5",
+  "Best_Epoch": 17,
+  "Best_Val_Acc": 0.994140625,
+  "Best_Val_F1": 0.9742274819197896,
+  "Test_Acc": 0.9870875179340028,
+  "Test_Macro_F1": 0.9398863831984852,
+  "Total_Params": 78000197,
+  "Trainable_Params": 460805,
+  "Train_Time_s": 5.3370562080526724,
+  "Feature_Extraction_s": 86.07596420892514,
+  "Head_Latency_ms_Batch": 0.3506270993966609,
+  "Timing_Batch_Size": 32,
+  "Head_Latency_ms_Per_Pair": 0.010957096856145654,
+  "Peak_GPU_Allocated_MB": null,
+  "Checkpoint_SHA256": "d4051eb14f096613f4ec903d26820a6eb858f3ed80a449a861ed4e6209065e46"
+}

@@ -1,0 +1,344 @@
+START extract
+W1119 00:35:37.718000 52262 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 8744.14it/s]
+[transformers] [1mDistilBertModel LOAD REPORT[0m from: distilbert/distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_transform.bias    | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Features 0/5851
+Features 640/5851
+Features 1280/5851
+Features 1920/5851
+Features 2560/5851
+Features 3200/5851
+Features 3840/5851
+Features 4480/5851
+Features 5120/5851
+Features 5760/5851
+COMPLETE extract
+START train
+image_only seed=42 epoch=01 val_F1=0.9033
+image_only seed=42 epoch=02 val_F1=0.9103
+image_only seed=42 epoch=03 val_F1=0.8981
+image_only seed=42 epoch=04 val_F1=0.9158
+image_only seed=42 epoch=05 val_F1=0.9060
+image_only seed=42 epoch=06 val_F1=0.9220
+image_only seed=42 epoch=07 val_F1=0.9092
+image_only seed=42 epoch=08 val_F1=0.9280
+image_only seed=42 epoch=09 val_F1=0.9092
+image_only seed=42 epoch=10 val_F1=0.9200
+image_only seed=42 epoch=11 val_F1=0.9092
+image_only seed=42 epoch=12 val_F1=0.9200
+image_only seed=42 epoch=13 val_F1=0.9200
+image_only seed=42 epoch=14 val_F1=0.9339
+image_only seed=42 epoch=15 val_F1=0.9263
+image_only seed=42 epoch=16 val_F1=0.9256
+image_only seed=42 epoch=17 val_F1=0.9339
+image_only seed=42 epoch=18 val_F1=0.9339
+image_only seed=42 epoch=19 val_F1=0.9268
+image_only seed=42 epoch=20 val_F1=0.9256
+text_only seed=42 epoch=01 val_F1=0.9213
+text_only seed=42 epoch=02 val_F1=0.9172
+text_only seed=42 epoch=03 val_F1=0.9452
+text_only seed=42 epoch=04 val_F1=0.9310
+text_only seed=42 epoch=05 val_F1=0.9456
+text_only seed=42 epoch=06 val_F1=0.9456
+text_only seed=42 epoch=07 val_F1=0.9456
+text_only seed=42 epoch=08 val_F1=0.9456
+text_only seed=42 epoch=09 val_F1=0.9559
+text_only seed=42 epoch=10 val_F1=0.9456
+text_only seed=42 epoch=11 val_F1=0.9456
+text_only seed=42 epoch=12 val_F1=0.9456
+text_only seed=42 epoch=13 val_F1=0.9655
+text_only seed=42 epoch=14 val_F1=0.9559
+text_only seed=42 epoch=15 val_F1=0.9456
+text_only seed=42 epoch=16 val_F1=0.9570
+text_only seed=42 epoch=17 val_F1=0.9570
+text_only seed=42 epoch=18 val_F1=0.9570
+text_only seed=42 epoch=19 val_F1=0.9570
+text_only seed=42 epoch=20 val_F1=0.9570
+concat seed=42 epoch=01 val_F1=0.9122
+concat seed=42 epoch=02 val_F1=0.8911
+concat seed=42 epoch=03 val_F1=0.9621
+concat seed=42 epoch=04 val_F1=0.9025
+concat seed=42 epoch=05 val_F1=0.9443
+concat seed=42 epoch=06 val_F1=0.9352
+concat seed=42 epoch=07 val_F1=0.9645
+concat seed=42 epoch=08 val_F1=0.9549
+concat seed=42 epoch=09 val_F1=0.9481
+concat seed=42 epoch=10 val_F1=0.9549
+concat seed=42 epoch=11 val_F1=0.9621
+concat seed=42 epoch=12 val_F1=0.9696
+concat seed=42 epoch=13 val_F1=0.9696
+concat seed=42 epoch=14 val_F1=0.9621
+concat seed=42 epoch=15 val_F1=0.9696
+concat seed=42 epoch=16 val_F1=0.9621
+concat seed=42 epoch=17 val_F1=0.9696
+concat seed=42 epoch=18 val_F1=0.9496
+concat seed=42 epoch=19 val_F1=0.9696
+concat seed=42 epoch=20 val_F1=0.9696
+gated seed=42 epoch=01 val_F1=0.9198
+gated seed=42 epoch=02 val_F1=0.8584
+gated seed=42 epoch=03 val_F1=0.9647
+gated seed=42 epoch=04 val_F1=0.9468
+gated seed=42 epoch=05 val_F1=0.9549
+gated seed=42 epoch=06 val_F1=0.9338
+gated seed=42 epoch=07 val_F1=0.9310
+gated seed=42 epoch=08 val_F1=0.9552
+gated seed=42 epoch=09 val_F1=0.9528
+gated seed=42 epoch=10 val_F1=0.9595
+gated seed=42 epoch=11 val_F1=0.9650
+gated seed=42 epoch=12 val_F1=0.9422
+gated seed=42 epoch=13 val_F1=0.9621
+gated seed=42 epoch=14 val_F1=0.9422
+gated seed=42 epoch=15 val_F1=0.9310
+gated seed=42 epoch=16 val_F1=0.9502
+gated seed=42 epoch=17 val_F1=0.9742
+gated seed=42 epoch=18 val_F1=0.9310
+gated seed=42 epoch=19 val_F1=0.9542
+gated seed=42 epoch=20 val_F1=0.9542
+fixed_gate seed=42 epoch=01 val_F1=0.9198
+fixed_gate seed=42 epoch=02 val_F1=0.8720
+fixed_gate seed=42 epoch=03 val_F1=0.9549
+fixed_gate seed=42 epoch=04 val_F1=0.9310
+fixed_gate seed=42 epoch=05 val_F1=0.9647
+fixed_gate seed=42 epoch=06 val_F1=0.9468
+fixed_gate seed=42 epoch=07 val_F1=0.9542
+fixed_gate seed=42 epoch=08 val_F1=0.9621
+fixed_gate seed=42 epoch=09 val_F1=0.9549
+fixed_gate seed=42 epoch=10 val_F1=0.9621
+fixed_gate seed=42 epoch=11 val_F1=0.9621
+fixed_gate seed=42 epoch=12 val_F1=0.9496
+fixed_gate seed=42 epoch=13 val_F1=0.9621
+fixed_gate seed=42 epoch=14 val_F1=0.9621
+fixed_gate seed=42 epoch=15 val_F1=0.9481
+fixed_gate seed=42 epoch=16 val_F1=0.9647
+fixed_gate seed=42 epoch=17 val_F1=0.9621
+fixed_gate seed=42 epoch=18 val_F1=0.9496
+fixed_gate seed=42 epoch=19 val_F1=0.9621
+fixed_gate seed=42 epoch=20 val_F1=0.9621
+image_only seed=43 epoch=01 val_F1=0.8775
+image_only seed=43 epoch=02 val_F1=0.9005
+image_only seed=43 epoch=03 val_F1=0.9064
+image_only seed=43 epoch=04 val_F1=0.9079
+image_only seed=43 epoch=05 val_F1=0.9280
+image_only seed=43 epoch=06 val_F1=0.9042
+image_only seed=43 epoch=07 val_F1=0.9145
+image_only seed=43 epoch=08 val_F1=0.9280
+image_only seed=43 epoch=09 val_F1=0.9145
+image_only seed=43 epoch=10 val_F1=0.9350
+image_only seed=43 epoch=11 val_F1=0.9280
+image_only seed=43 epoch=12 val_F1=0.9291
+image_only seed=43 epoch=13 val_F1=0.9200
+image_only seed=43 epoch=14 val_F1=0.9280
+image_only seed=43 epoch=15 val_F1=0.9339
+image_only seed=43 epoch=16 val_F1=0.9339
+image_only seed=43 epoch=17 val_F1=0.9200
+image_only seed=43 epoch=18 val_F1=0.9535
+image_only seed=43 epoch=19 val_F1=0.9339
+image_only seed=43 epoch=20 val_F1=0.9282
+text_only seed=43 epoch=01 val_F1=0.9407
+text_only seed=43 epoch=02 val_F1=0.9731
+text_only seed=43 epoch=03 val_F1=0.9528
+text_only seed=43 epoch=04 val_F1=0.9419
+text_only seed=43 epoch=05 val_F1=0.9559
+text_only seed=43 epoch=06 val_F1=0.9456
+text_only seed=43 epoch=07 val_F1=0.9559
+text_only seed=43 epoch=08 val_F1=0.9419
+text_only seed=43 epoch=09 val_F1=0.9559
+text_only seed=43 epoch=10 val_F1=0.9456
+text_only seed=43 epoch=11 val_F1=0.9456
+text_only seed=43 epoch=12 val_F1=0.9570
+text_only seed=43 epoch=13 val_F1=0.9456
+text_only seed=43 epoch=14 val_F1=0.9559
+text_only seed=43 epoch=15 val_F1=0.9570
+text_only seed=43 epoch=16 val_F1=0.9570
+text_only seed=43 epoch=17 val_F1=0.9559
+text_only seed=43 epoch=18 val_F1=0.9570
+text_only seed=43 epoch=19 val_F1=0.9468
+text_only seed=43 epoch=20 val_F1=0.9570
+concat seed=43 epoch=01 val_F1=0.9384
+concat seed=43 epoch=02 val_F1=0.9481
+concat seed=43 epoch=03 val_F1=0.9086
+concat seed=43 epoch=04 val_F1=0.9528
+concat seed=43 epoch=05 val_F1=0.9468
+concat seed=43 epoch=06 val_F1=0.9621
+concat seed=43 epoch=07 val_F1=0.9570
+concat seed=43 epoch=08 val_F1=0.9417
+concat seed=43 epoch=09 val_F1=0.9621
+concat seed=43 epoch=10 val_F1=0.9384
+concat seed=43 epoch=11 val_F1=0.9599
+concat seed=43 epoch=12 val_F1=0.9542
+concat seed=43 epoch=13 val_F1=0.9621
+concat seed=43 epoch=14 val_F1=0.9248
+concat seed=43 epoch=15 val_F1=0.9647
+concat seed=43 epoch=16 val_F1=0.9496
+concat seed=43 epoch=17 val_F1=0.9696
+concat seed=43 epoch=18 val_F1=0.9496
+concat seed=43 epoch=19 val_F1=0.9696
+concat seed=43 epoch=20 val_F1=0.9696
+gated seed=43 epoch=01 val_F1=0.9443
+gated seed=43 epoch=02 val_F1=0.9384
+gated seed=43 epoch=03 val_F1=0.9042
+gated seed=43 epoch=04 val_F1=0.9481
+gated seed=43 epoch=05 val_F1=0.9358
+gated seed=43 epoch=06 val_F1=0.9508
+gated seed=43 epoch=07 val_F1=0.9621
+gated seed=43 epoch=08 val_F1=0.9287
+gated seed=43 epoch=09 val_F1=0.9621
+gated seed=43 epoch=10 val_F1=0.9696
+gated seed=43 epoch=11 val_F1=0.9742
+gated seed=43 epoch=12 val_F1=0.9742
+gated seed=43 epoch=13 val_F1=0.9481
+gated seed=43 epoch=14 val_F1=0.9742
+gated seed=43 epoch=15 val_F1=0.9647
+gated seed=43 epoch=16 val_F1=0.9542
+gated seed=43 epoch=17 val_F1=0.9496
+gated seed=43 epoch=18 val_F1=0.9522
+gated seed=43 epoch=19 val_F1=0.9422
+gated seed=43 epoch=20 val_F1=0.9496
+fixed_gate seed=43 epoch=01 val_F1=0.9432
+fixed_gate seed=43 epoch=02 val_F1=0.9384
+fixed_gate seed=43 epoch=03 val_F1=0.9014
+fixed_gate seed=43 epoch=04 val_F1=0.9356
+fixed_gate seed=43 epoch=05 val_F1=0.9468
+fixed_gate seed=43 epoch=06 val_F1=0.9621
+fixed_gate seed=43 epoch=07 val_F1=0.9621
+fixed_gate seed=43 epoch=08 val_F1=0.9422
+fixed_gate seed=43 epoch=09 val_F1=0.9621
+fixed_gate seed=43 epoch=10 val_F1=0.9496
+fixed_gate seed=43 epoch=11 val_F1=0.9696
+fixed_gate seed=43 epoch=12 val_F1=0.9496
+fixed_gate seed=43 epoch=13 val_F1=0.9481
+fixed_gate seed=43 epoch=14 val_F1=0.9696
+fixed_gate seed=43 epoch=15 val_F1=0.9621
+fixed_gate seed=43 epoch=16 val_F1=0.9696
+fixed_gate seed=43 epoch=17 val_F1=0.9496
+fixed_gate seed=43 epoch=18 val_F1=0.9496
+fixed_gate seed=43 epoch=19 val_F1=0.9496
+fixed_gate seed=43 epoch=20 val_F1=0.9696
+image_only seed=44 epoch=01 val_F1=0.8972
+image_only seed=44 epoch=02 val_F1=0.8972
+image_only seed=44 epoch=03 val_F1=0.8981
+image_only seed=44 epoch=04 val_F1=0.9161
+image_only seed=44 epoch=05 val_F1=0.9245
+image_only seed=44 epoch=06 val_F1=0.9200
+image_only seed=44 epoch=07 val_F1=0.9042
+image_only seed=44 epoch=08 val_F1=0.9291
+image_only seed=44 epoch=09 val_F1=0.9291
+image_only seed=44 epoch=10 val_F1=0.9280
+image_only seed=44 epoch=11 val_F1=0.9211
+image_only seed=44 epoch=12 val_F1=0.9326
+image_only seed=44 epoch=13 val_F1=0.9326
+image_only seed=44 epoch=14 val_F1=0.9268
+image_only seed=44 epoch=15 val_F1=0.9535
+image_only seed=44 epoch=16 val_F1=0.9200
+image_only seed=44 epoch=17 val_F1=0.9401
+image_only seed=44 epoch=18 val_F1=0.9313
+image_only seed=44 epoch=19 val_F1=0.9256
+image_only seed=44 epoch=20 val_F1=0.9268
+text_only seed=44 epoch=01 val_F1=0.9153
+text_only seed=44 epoch=02 val_F1=0.9169
+text_only seed=44 epoch=03 val_F1=0.9429
+text_only seed=44 epoch=04 val_F1=0.9299
+text_only seed=44 epoch=05 val_F1=0.9559
+text_only seed=44 epoch=06 val_F1=0.9559
+text_only seed=44 epoch=07 val_F1=0.9559
+text_only seed=44 epoch=08 val_F1=0.9456
+text_only seed=44 epoch=09 val_F1=0.9559
+text_only seed=44 epoch=10 val_F1=0.9456
+text_only seed=44 epoch=11 val_F1=0.9655
+text_only seed=44 epoch=12 val_F1=0.9663
+text_only seed=44 epoch=13 val_F1=0.9456
+text_only seed=44 epoch=14 val_F1=0.9456
+text_only seed=44 epoch=15 val_F1=0.9559
+text_only seed=44 epoch=16 val_F1=0.9559
+text_only seed=44 epoch=17 val_F1=0.9559
+text_only seed=44 epoch=18 val_F1=0.9559
+text_only seed=44 epoch=19 val_F1=0.9667
+text_only seed=44 epoch=20 val_F1=0.9570
+concat seed=44 epoch=01 val_F1=0.9407
+concat seed=44 epoch=02 val_F1=0.9312
+concat seed=44 epoch=03 val_F1=0.9407
+concat seed=44 epoch=04 val_F1=0.9599
+concat seed=44 epoch=05 val_F1=0.9621
+concat seed=44 epoch=06 val_F1=0.9549
+concat seed=44 epoch=07 val_F1=0.9481
+concat seed=44 epoch=08 val_F1=0.9621
+concat seed=44 epoch=09 val_F1=0.9481
+concat seed=44 epoch=10 val_F1=0.9481
+concat seed=44 epoch=11 val_F1=0.9481
+concat seed=44 epoch=12 val_F1=0.9711
+concat seed=44 epoch=13 val_F1=0.9481
+concat seed=44 epoch=14 val_F1=0.9549
+concat seed=44 epoch=15 val_F1=0.9481
+concat seed=44 epoch=16 val_F1=0.9549
+concat seed=44 epoch=17 val_F1=0.9496
+concat seed=44 epoch=18 val_F1=0.9496
+concat seed=44 epoch=19 val_F1=0.9570
+concat seed=44 epoch=20 val_F1=0.9496
+gated seed=44 epoch=01 val_F1=0.9225
+gated seed=44 epoch=02 val_F1=0.9358
+gated seed=44 epoch=03 val_F1=0.9468
+gated seed=44 epoch=04 val_F1=0.9621
+gated seed=44 epoch=05 val_F1=0.9188
+gated seed=44 epoch=06 val_F1=0.9417
+gated seed=44 epoch=07 val_F1=0.9549
+gated seed=44 epoch=08 val_F1=0.9621
+gated seed=44 epoch=09 val_F1=0.9496
+gated seed=44 epoch=10 val_F1=0.9411
+gated seed=44 epoch=11 val_F1=0.9599
+gated seed=44 epoch=12 val_F1=0.9696
+gated seed=44 epoch=13 val_F1=0.9621
+gated seed=44 epoch=14 val_F1=0.9496
+gated seed=44 epoch=15 val_F1=0.9621
+gated seed=44 epoch=16 val_F1=0.9496
+gated seed=44 epoch=17 val_F1=0.9496
+gated seed=44 epoch=18 val_F1=0.9496
+gated seed=44 epoch=19 val_F1=0.9496
+gated seed=44 epoch=20 val_F1=0.9496
+fixed_gate seed=44 epoch=01 val_F1=0.9225
+fixed_gate seed=44 epoch=02 val_F1=0.9358
+fixed_gate seed=44 epoch=03 val_F1=0.9407
+fixed_gate seed=44 epoch=04 val_F1=0.9621
+fixed_gate seed=44 epoch=05 val_F1=0.9621
+fixed_gate seed=44 epoch=06 val_F1=0.9549
+fixed_gate seed=44 epoch=07 val_F1=0.9621
+fixed_gate seed=44 epoch=08 val_F1=0.9621
+fixed_gate seed=44 epoch=09 val_F1=0.9621
+fixed_gate seed=44 epoch=10 val_F1=0.9621
+fixed_gate seed=44 epoch=11 val_F1=0.9696
+fixed_gate seed=44 epoch=12 val_F1=0.9696
+fixed_gate seed=44 epoch=13 val_F1=0.9621
+fixed_gate seed=44 epoch=14 val_F1=0.9621
+fixed_gate seed=44 epoch=15 val_F1=0.9621
+fixed_gate seed=44 epoch=16 val_F1=0.9696
+fixed_gate seed=44 epoch=17 val_F1=0.9422
+fixed_gate seed=44 epoch=18 val_F1=0.9496
+fixed_gate seed=44 epoch=19 val_F1=0.9621
+fixed_gate seed=44 epoch=20 val_F1=0.9496
+COMPLETE train
+START evaluate
+COMPLETE evaluate
+START analyze
+W1119 00:38:27.119000 59095 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]Loading weights: 100%|██████████| 100/100 [00:00<00:00, 8268.39it/s]
+[transformers] [1mDistilBertModel LOAD REPORT[0m from: distilbert/distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_transform.bias    | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+COMPLETE analyze

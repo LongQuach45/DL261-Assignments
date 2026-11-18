@@ -3,9 +3,9 @@
 **Course:** CO3133 — Deep Learning and Its Applications, Semester 261<br>
 **Track:** Image–text classification<br>
 **Dataset:** Amazon Berkeley Objects, five-class subset<br>
-**Status:** Pending instructor approval
+**Status:** Approved — confirmed by Quach Kien Long; no additional conditions supplied
 
-This proposal defines the dataset and experiment scope. Main experiments begin after instructor approval.
+This proposal defines the approved dataset and experiment scope. The counts below are the preliminary M1 metadata audit; the media-validated manifest and final counts are recorded with the [implementation](../source/README.md).
 
 ![Representative ABO catalog images from the five selected classes](abo-samples.jpg)
 

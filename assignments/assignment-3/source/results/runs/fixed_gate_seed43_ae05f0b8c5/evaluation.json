@@ -1,0 +1,19 @@
+{
+  "Model": "fixed_gate",
+  "Seed": 43,
+  "Run_ID": "fixed_gate_seed43_ae05f0b8c5",
+  "Best_Epoch": 14,
+  "Best_Val_Acc": 0.9921875,
+  "Best_Val_F1": 0.9696260425073984,
+  "Test_Acc": 0.9870875179340028,
+  "Test_Macro_F1": 0.9405818154728648,
+  "Total_Params": 77868869,
+  "Trainable_Params": 329477,
+  "Train_Time_s": 4.494547124952078,
+  "Feature_Extraction_s": 86.07596420892514,
+  "Head_Latency_ms_Batch": 0.16081875073723495,
+  "Timing_Batch_Size": 32,
+  "Head_Latency_ms_Per_Pair": 0.005025585960538592,
+  "Peak_GPU_Allocated_MB": null,
+  "Checkpoint_SHA256": "d560f5b94a47005d8131c7cfac4e0623cb3c2f0fdd271c9cb3f3bd40b0152de2"
+}

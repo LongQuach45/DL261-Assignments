@@ -1,0 +1,19 @@
+{
+  "Model": "image_only",
+  "Seed": 42,
+  "Run_ID": "image_only_seed42_ae05f0b8c5",
+  "Best_Epoch": 17,
+  "Best_Val_Acc": 0.978515625,
+  "Best_Val_F1": 0.9339056534466696,
+  "Test_Acc": 0.9784791965566715,
+  "Test_Macro_F1": 0.9042373530349483,
+  "Total_Params": 11179077,
+  "Trainable_Params": 2565,
+  "Train_Time_s": 3.3201887500472367,
+  "Feature_Extraction_s": 86.07596420892514,
+  "Head_Latency_ms_Batch": 0.043104152427986264,
+  "Timing_Batch_Size": 32,
+  "Head_Latency_ms_Per_Pair": 0.0013470047633745708,
+  "Peak_GPU_Allocated_MB": null,
+  "Checkpoint_SHA256": "904e693c5631f309d999d05b30529b738318d89114f748b5fc0f37be754565cf"
+}

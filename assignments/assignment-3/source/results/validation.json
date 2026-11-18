@@ -1,0 +1,30 @@
+{
+  "recorded_on": "2026-11-19",
+  "python_tests": {
+    "tests": 23,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "artifact_reconciliation": "Passed: 15 runs, prediction-derived accuracy/macro-F1, checkpoint hashes, selection rules, class supports, aggregates, exact/perceptual/entity split disjointness",
+  "website_build": "Astro type check, static build and content checks passed",
+  "responsive_browser_checks": 32,
+  "internal_route_and_asset_references": 148,
+  "repository_links_resolving_to_local_paths": 44,
+  "a1_a2_artifacts_unchanged": true,
+  "visual_review": [
+    "Duplicate candidate sheet",
+    "Prediction/error grids",
+    "Modality support/conflict grids",
+    "Learning curves",
+    "Desktop and mobile A3 layouts"
+  ],
+  "publication": "Not pushed; remote deployment and new GitHub links await user authorization",
+  "outstanding": [
+    "Student final verification",
+    "Report",
+    "Slides",
+    "All-member YouTube presentation",
+    "LMS submission"
+  ]
+}

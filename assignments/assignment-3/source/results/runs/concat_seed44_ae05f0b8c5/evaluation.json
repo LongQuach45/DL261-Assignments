@@ -1,0 +1,19 @@
+{
+  "Model": "concat",
+  "Seed": 44,
+  "Run_ID": "concat_seed44_ae05f0b8c5",
+  "Best_Epoch": 12,
+  "Best_Val_Acc": 0.9921875,
+  "Best_Val_F1": 0.971101237210678,
+  "Test_Acc": 0.9827833572453372,
+  "Test_Macro_F1": 0.9276045264021215,
+  "Total_Params": 77868613,
+  "Trainable_Params": 329221,
+  "Train_Time_s": 3.900667665991932,
+  "Feature_Extraction_s": 86.07596420892514,
+  "Head_Latency_ms_Batch": 0.09808334871195257,
+  "Timing_Batch_Size": 32,
+  "Head_Latency_ms_Per_Pair": 0.0030651046472485177,
+  "Peak_GPU_Allocated_MB": null,
+  "Checkpoint_SHA256": "12ddecb5c83ee0ed786aece9575fc19ec641bb22eed7196dc08c5022d181d6db"
+}

@@ -1,0 +1,5 @@
+Group,Count,Rate
+both_correct_fusion_correct,666,0.9555236728837877
+both_wrong_fusion_wrong,2,0.0028694404591104736
+disagreement_fusion_correct,22,0.03156384505021521
+disagreement_fusion_wrong,7,0.010043041606886656

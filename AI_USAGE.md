@@ -7,6 +7,8 @@ This repository keeps course-level AI-use information here and detailed assignme
 - Assignment 1: four Google Gemini-assisted visualization, CSV, robustness, and report-formatting tasks plus one OpenAI Codex-assisted final-report consistency review are documented in [assignment-1/source/AI_USAGE.md](assignments/assignment-1/source/AI_USAGE.md).
 - Assignment 2: Google Gemini use during M1, M2, and M3 is confirmed. Four detailed M2/M3 records cover integrity auditing, CUDA measurements, Grad-CAM, qualitative analysis, and report formatting; an additional OpenAI Codex record covers final-report editing and consistency review. See [assignment-2/source/AI_USAGE.md](assignments/assignment-2/source/AI_USAGE.md).
 
+- Assignment 3: OpenAI Codex assisted the ABO proposal, paired-data audit, implementation, testing, experiments and result presentation. See [assignment-3/source/AI_USAGE.md](assignments/assignment-3/source/AI_USAGE.md). Automated verification is distinguished from pending final student review.
+
 ## Course Website Record
 
 - Tool name and version/model if known: OpenAI Codex; model/version not recorded.
@@ -23,6 +25,7 @@ This repository keeps course-level AI-use information here and detailed assignme
 
 - Assignment 1: [detailed record](assignments/assignment-1/source/AI_USAGE.md)
 - Assignment 2: [detailed record](assignments/assignment-2/source/AI_USAGE.md)
+- Assignment 3: [detailed record](assignments/assignment-3/source/AI_USAGE.md)
 
 ## No-AI Declaration Template
 

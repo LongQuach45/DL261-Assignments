@@ -30,6 +30,10 @@ def verify(root=ROOT):
         for key in ['sha256', 'pixel_sha256', 'group_id']:
             groups[(key, r[key])].add(r['split'])
     assert all(len(s) == 1 for s in groups.values()), 'Duplicate/entity leakage'
+    by_id = {r['item_id']: r for r in rows}
+    for edge in read(root / 'manifests/perceptual_duplicates.csv'):
+        if edge['left'] in by_id and edge['right'] in by_id:
+            assert by_id[edge['left']]['split'] == by_id[edge['right']]['split'], 'Perceptual candidate crosses splits'
     summaries = read(root / 'results/comparison_runs.csv')
     assert len(summaries) == len(config['models']) * len(config['seeds']) == 15
     assert {(r['Model'], int(r['Seed'])) for r in summaries} == {(k, s) for k in config['models'] for s in config['seeds']}
@@ -62,6 +66,11 @@ def verify(root=ROOT):
         assert abs(float(aggregate['Std']) - np.std(values, ddof=1)) < 1e-10
     interactions = read(root / 'results/modality_interaction_summary.csv')
     assert sum(int(r['Count']) for r in interactions) == len(test)
+    for result in [r for r in summaries if int(r['Seed']) == 42]:
+        predictions = read(root / 'results/runs' / result['Run_ID'] / 'predictions.csv')
+        errors = sum(p['true_label'] != p['pred_label'] for p in predictions)
+        taxonomy = read(root / 'results' / ('error_taxonomy_' + result['Model'] + '.csv'))
+        assert sum(int(r['Count']) for r in taxonomy) == errors
     compute = read(root / 'results/compute_summary.csv')
     assert {r['Model'] for r in compute} == set(config['models'])
     assert all(float(r['End_to_End_ms_Per_Pair']) > 0 for r in compute)

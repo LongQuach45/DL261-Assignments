@@ -52,6 +52,31 @@ def grid(records, root, path, title, limit=9):
     save_plot(fig, path)
 
 
+def interaction_examples(rows, interaction, name):
+    paired = list(zip(rows, interaction))
+    if name == 'support':
+        # Show agreement plus rescue in both directions instead of only the first common class.
+        predicates = [lambda v: v['group'] == 'both_correct_fusion_correct',
+            lambda v: v['group'] == 'disagreement_fusion_correct' and v['image_prediction'] != v['true_label'],
+            lambda v: v['group'] == 'disagreement_fusion_correct' and v['text_prediction'] != v['true_label']]
+        chosen = [pair for condition in predicates for pair in [p for p in paired if condition(p[1])][:3]]
+    else:
+        chosen = [p for p in paired if p[1]['group'] in {'disagreement_fusion_wrong', 'both_correct_fusion_failure'}][:9]
+    return [dict(r, annotation=f'True {v["true_label"]}; image {v["image_prediction"]}\nText {v["text_prediction"]}; fusion {v["fusion_prediction"]}') for r, v in chosen]
+
+
+def error_taxonomy(rows, predictions):
+    groups = collections.defaultdict(list)
+    for row, pred in zip(rows, predictions):
+        if pred['true_label'] == pred['pred_label']:
+            continue
+        group = 'title_contains_swatch' if 'swatch' in row['title'].casefold() else ('other_seating_confusion' if {pred['true_label'], pred['pred_label']} <= {'CHAIR', 'SOFA'} else 'other_confusion')
+        groups[group].append(row['item_id'])
+    total = sum(len(ids) for ids in groups.values())
+    return [dict(Group=g, Count=len(ids), Rate_All_Test=len(ids) / len(rows), Rate_All_Errors=len(ids) / total,
+        Example_IDs='|'.join(ids[:5])) for g, ids in sorted(groups.items())]
+
+
 def analyze(rows, features, config, device, root, results, encoders=None):
     results = Path(results)
     classes = config['classes']
@@ -115,6 +140,7 @@ def analyze(rows, features, config, device, root, results, encoders=None):
         grid(chosen, root, results / f'examples_{kind}.png', f'{kind}: confident correct / difficult correct / failures')
         errors = collections.Counter((p['true_label'], p['pred_label']) for p in prediction if p['true_label'] != p['pred_label'])
         write_csv(results / f'top_confused_pairs_{kind}.csv', [dict(True_Class=t, Predicted_Class=p, Count=n, Rate_All_Test=n / len(prediction)) for (t, p), n in errors.most_common()], ['True_Class', 'Predicted_Class', 'Count', 'Rate_All_Test'])
+        write_csv(results / f'error_taxonomy_{kind}.csv', error_taxonomy(test_rows, prediction), ['Group', 'Count', 'Rate_All_Test', 'Rate_All_Errors', 'Example_IDs'])
     axes[-1].legend(fontsize=8)
     save_plot(fig, results / 'all_models_curves.png')
     if {'image_only', 'text_only', 'gated'} <= predictions.keys():
@@ -132,8 +158,8 @@ def analyze(rows, features, config, device, root, results, encoders=None):
         write_csv(results / 'modality_interaction_cases.csv', interaction)
         frequency = collections.Counter(r['group'] for r in interaction)
         write_csv(results / 'modality_interaction_summary.csv', [dict(Group=g, Count=n, Rate=n / len(interaction)) for g, n in sorted(frequency.items())])
-        for name, group_set in [('support', {'both_correct_fusion_correct', 'disagreement_fusion_correct', 'both_wrong_fusion_rescue'}), ('conflict', {'disagreement_fusion_wrong', 'both_correct_fusion_failure'})]:
-            chosen = [dict(r, annotation=f'True {v["true_label"]}; image {v["image_prediction"]}\nText {v["text_prediction"]}; fusion {v["fusion_prediction"]}') for r, v in zip(test_rows, interaction) if v['group'] in group_set]
+        for name in ['support', 'conflict']:
+            chosen = interaction_examples(test_rows, interaction, name)
             grid(chosen, root, results / f'modality_{name}.png', f'Modality {name}: prediction-level evidence (not semantic ground truth)')
     test_ids = torch.tensor([i for i, r in enumerate(rows) if r['split'] == 'test'])
     diagnostics = []

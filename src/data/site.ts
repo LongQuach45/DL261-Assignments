@@ -37,6 +37,10 @@ export const external = {
   a2Video: "https://www.youtube.com/watch?v=HHNRGS3sljo",
   a3Readme: `${site.repository}/blob/main/assignments/assignment-3/source/README.md`,
   a3Proposal: `${site.repository}/blob/main/assignments/assignment-3/proposal/dataset.md`,
+  a3Source: `${site.repository}/tree/main/assignments/assignment-3/source`,
+  a3Results: `${site.repository}/tree/main/assignments/assignment-3/source/results`,
+  a3Metadata: `${site.repository}/blob/main/assignments/assignment-3/source/reproducibility.json`,
+  a3Ai: `${site.repository}/blob/main/assignments/assignment-3/source/AI_USAGE.md`,
   rootAi: `${site.repository}/blob/main/AI_USAGE.md`
 } as const;
 
@@ -54,6 +58,13 @@ export const aiSummaries = [
     summary: "Gemini use is confirmed across M1–M3, with four detailed M2/M3 records for implementation and analysis. Codex assisted with final-report editing, consistency checks, and layout review.",
     verification: "Verified against official documentation, manifests, committed result CSVs, repository metadata, and the rendered final report.",
     href: external.a2Ai
+  },
+  {
+    assignment: "Assignment 3",
+    tool: "OpenAI Codex (model/version not recorded)",
+    summary: "Assisted the ABO proposal, data audit, multimodal implementation, tests, experiment execution, analysis and website presentation.",
+    verification: "Automated checks and measured run artifacts are recorded; final student review remains pending.",
+    href: external.a3Ai
   },
   {
     assignment: "Course website",

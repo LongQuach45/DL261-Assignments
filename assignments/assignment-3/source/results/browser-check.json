@@ -1,0 +1,228 @@
+{
+  "status": "passed",
+  "browser": "Local Google Chrome via Playwright",
+  "checks": [
+    {
+      "route": "/",
+      "width": 390,
+      "theme": "light",
+      "figures": 0,
+      "status": "passed"
+    },
+    {
+      "route": "assignments/a1.html",
+      "width": 390,
+      "theme": "light",
+      "figures": 4,
+      "status": "passed"
+    },
+    {
+      "route": "assignments/a2.html",
+      "width": 390,
+      "theme": "light",
+      "figures": 6,
+      "status": "passed"
+    },
+    {
+      "route": "assignments/a3.html",
+      "width": 390,
+      "theme": "light",
+      "figures": 7,
+      "status": "passed"
+    },
+    {
+      "route": "ai-usage.html",
+      "width": 390,
+      "theme": "light",
+      "figures": 0,
+      "status": "passed"
+    },
+    {
+      "test": "mobile navigation",
+      "theme": "light",
+      "status": "passed"
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "theme": "dark",
+      "figures": 0,
+      "status": "passed"
+    },
+    {
+      "route": "assignments/a1.html",
+      "width": 390,
+      "theme": "dark",
+      "figures": 4,
+      "status": "passed"
+    },
+    {
+      "route": "assignments/a2.html",
+      "width": 390,
+      "theme": "dark",
+      "figures": 6,
+      "status": "passed"
+    },
+    {
+      "route": "assignments/a3.html",
+      "width": 390,
+      "theme": "dark",
+      "figures": 7,
+      "status": "passed"
+    },
+    {
+      "route": "ai-usage.html",
+      "width": 390,
+      "theme": "dark",
+      "figures": 0,
+      "status": "passed"
+    },
+    {
+      "test": "mobile navigation",
+      "theme": "dark",
+      "status": "passed"
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "theme": "light",
+      "figures": 0,
+      "status": "passed"
+    },
+    {
+      "route": "assignments/a1.html",
+      "width": 768,
+      "theme": "light",
+      "figures": 4,
+      "status": "passed"
+    },
+    {
+      "route": "assignments/a2.html",
+      "width": 768,
+      "theme": "light",
+      "figures": 6,
+      "status": "passed"
+    },
+    {
+      "route": "assignments/a3.html",
+      "width": 768,
+      "theme": "light",
+      "figures": 7,
+      "status": "passed"
+    },
+    {
+      "route": "ai-usage.html",
+      "width": 768,
+      "theme": "light",
+      "figures": 0,
+      "status": "passed"
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "theme": "dark",
+      "figures": 0,
+      "status": "passed"
+    },
+    {
+      "route": "assignments/a1.html",
+      "width": 768,
+      "theme": "dark",
+      "figures": 4,
+      "status": "passed"
+    },
+    {
+      "route": "assignments/a2.html",
+      "width": 768,
+      "theme": "dark",
+      "figures": 6,
+      "status": "passed"
+    },
+    {
+      "route": "assignments/a3.html",
+      "width": 768,
+      "theme": "dark",
+      "figures": 7,
+      "status": "passed"
+    },
+    {
+      "route": "ai-usage.html",
+      "width": 768,
+      "theme": "dark",
+      "figures": 0,
+      "status": "passed"
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "theme": "light",
+      "figures": 0,
+      "status": "passed"
+    },
+    {
+      "route": "assignments/a1.html",
+      "width": 1440,
+      "theme": "light",
+      "figures": 4,
+      "status": "passed"
+    },
+    {
+      "route": "assignments/a2.html",
+      "width": 1440,
+      "theme": "light",
+      "figures": 6,
+      "status": "passed"
+    },
+    {
+      "route": "assignments/a3.html",
+      "width": 1440,
+      "theme": "light",
+      "figures": 7,
+      "status": "passed"
+    },
+    {
+      "route": "ai-usage.html",
+      "width": 1440,
+      "theme": "light",
+      "figures": 0,
+      "status": "passed"
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "theme": "dark",
+      "figures": 0,
+      "status": "passed"
+    },
+    {
+      "route": "assignments/a1.html",
+      "width": 1440,
+      "theme": "dark",
+      "figures": 4,
+      "status": "passed"
+    },
+    {
+      "route": "assignments/a2.html",
+      "width": 1440,
+      "theme": "dark",
+      "figures": 6,
+      "status": "passed"
+    },
+    {
+      "route": "assignments/a3.html",
+      "width": 1440,
+      "theme": "dark",
+      "figures": 7,
+      "status": "passed"
+    },
+    {
+      "route": "ai-usage.html",
+      "width": 1440,
+      "theme": "dark",
+      "figures": 0,
+      "status": "passed"
+    }
+  ],
+  "failedRequests": [],
+  "publication": "Local build only; no push/deployment performed"
+}

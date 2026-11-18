@@ -1,0 +1,11 @@
+{
+  "paired_samples": 5851,
+  "title_token_min": 4,
+  "title_token_median": 18.0,
+  "title_token_max": 46,
+  "truncated_titles": 0,
+  "selected_image_bytes": 2199226703,
+  "pair_quality": "All images decoded; titles nonempty and image IDs join the same product. Semantic review is sampled, not exhaustive.",
+  "raw_image_missing_policy": "Fetch retries then exclusion logged before splitting",
+  "feature_extraction_seconds": 86.07596420892514
+}

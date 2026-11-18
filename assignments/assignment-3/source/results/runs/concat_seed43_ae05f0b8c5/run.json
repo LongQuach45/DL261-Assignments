@@ -1,0 +1,89 @@
+{
+  "run_id": "concat_seed43_ae05f0b8c5",
+  "model": "concat",
+  "seed": 43,
+  "best": {
+    "epoch": 17,
+    "train_loss": 0.011743479456747708,
+    "val_loss": 0.3167152404785156,
+    "val_acc": 0.9921875,
+    "val_f1": 0.9696260425073984
+  },
+  "train_time_s": 3.905578083009459,
+  "trainable_params": 329221,
+  "checkpoint": "checkpoints/concat_seed43_best.pth",
+  "checkpoint_sha256": "d649fbcb9062dccebe67f15e366df9778b3b4a7ad334e30f7c2576ef4a24d43a",
+  "provenance": {
+    "commit": "623e9b2217ea91987b2fddfad7044b27b80312ae",
+    "manifest_sha256": "24447d6d29193df5f5899c1c4d15765e0310ebf846454768b23b78ef5ec82a6c",
+    "feature_key": "a43b4df5c26c802d5fca57bf3ccd7befefc8d2dc3d2ab30a7d64d5aa81ffcd70",
+    "config": {
+      "classes": [
+        "CHAIR",
+        "GROCERY",
+        "RUG",
+        "SHOES",
+        "SOFA"
+      ],
+      "models": [
+        "image_only",
+        "text_only",
+        "concat",
+        "gated",
+        "fixed_gate"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "split_seed": 42,
+      "epochs": 20,
+      "batch_size": 32,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "image_size": 224,
+      "max_tokens": 64,
+      "hidden_dim": 256,
+      "grocery_cap": 3000,
+      "text_model": "distilbert/distilbert-base-uncased",
+      "text_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+      "image_weights": "IMAGENET1K_V1",
+      "precision": "float32",
+      "scheduler": "none",
+      "early_stopping": false,
+      "approval": "Approved; confirmed by Quach Kien Long in the implementation planning conversation"
+    },
+    "environment": {
+      "python": "3.14.3",
+      "os": "macOS-15.5-arm64-arm-64bit-Mach-O",
+      "machine": "arm64",
+      "processor": "Apple M4 Max",
+      "system_memory_bytes": 38654705664,
+      "device": "mps",
+      "torch_mps_available": true,
+      "packages": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "transformers": "5.23.0",
+        "numpy": "2.5.5",
+        "scikit-learn": "1.9.1",
+        "Pillow": "13.0.0",
+        "matplotlib": "3.11.2",
+        "ImageHash": "4.3.2",
+        "pytest": "9.2.0"
+      }
+    },
+    "encoders": {
+      "image_params": 11176512,
+      "text_params": 66362880,
+      "image_weights": "IMAGENET1K_V1",
+      "image_weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+      "image_state_sha256": "7a67bd1039aff799e8011fb025793513e2c8996ade7328900074549d78c33101",
+      "text_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be"
+    }
+  },
+  "peak_gpu_allocated_mb": null,
+  "peak_memory_note": "Allocator peak unavailable on MPS; live memory sampled separately",
+  "process_rss_mb": 639.296875
+}
