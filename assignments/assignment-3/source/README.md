@@ -1,12 +1,116 @@
-# Assignment 3 — Multimodal Deep Learning
+# CO3133 — Assignment 3: Multimodal Deep Learning
 
-**Group:** MobyDick · **Milestone:** M1 proposal available · **Approval:** Pending instructor approval
+**Task:** ABO product classification from an original catalog image and English title.<br>
+**Classes:** Chair, Grocery, Rug, Shoes, Sofa.<br>
+**Group:** MobyDick · **Instructor:** Le Thanh Sach · **Semester:** 261.<br>
+**Approval:** Approved, confirmed by Quach Kien Long in the implementation planning conversation; no additional conditions supplied.
 
-Image–text product classification on a five-class Amazon Berkeley Objects subset: Chair, Grocery, Rug, Shoes, and Sofa. The metadata-defined scope contains **6,353 pairs**, split **5,161 / 596 / 596** by product-family groups, with seed 42.
+[Dataset Proposal](../proposal/dataset.md) · [Assignment page](https://longquach45.github.io/DL261-Assignments/assignments/a3.html) · [AI Usage Disclosure](AI_USAGE.md)
 
-- [Dataset Proposal](../proposal/dataset.md) — source, CC BY 4.0 license, illustration, preliminary findings, split, models, experiments, and compute plan.
-- [Public assignment page](https://longquach45.github.io/DL261-Assignments/assignments/a3.html)
+## Project structure
 
-Images and metadata are provided by Amazon.com under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); dataset creators are credited in the proposal. Supporting M1 audits and manifests remain in the ignored local workspace.
+```text
+source/
+├── configs/default.json       # Fixed preprocessing, models, schedule and seeds
+├── data.py                    # Download, media audit, family splits and feature cache
+├── models/                    # Frozen encoders, unimodal heads and fusion designs
+├── trainer.py                 # Train, validation selection and checkpoint evaluation
+├── analysis.py                # EDA, interactions, errors, ablation, figures and timing
+├── utils.py                   # Seeds, hashes, serialization and device synchronization
+├── main.py                    # Stage/milestone CLI
+├── tests/                     # Offline correctness and integration tests
+├── manifests/                 # Final split, exclusions, media audit and provenance
+├── results/                   # CSV/JSON measurements, run logs and figures
+├── reproducibility.json       # Actual environment, configuration and artifact provenance
+├── requirements.txt           # Pinned direct dependencies
+└── requirements-lock.txt      # Full measured-environment snapshot
+```
 
-Main experiments await instructor approval. Training/evaluation code, locked dependencies, checkpoints or reconstruction instructions, final report, slides, and video are pending. No measured model results or training commands are available at M1.
+Downloaded media (`data/`), cached features (`cache/`), checkpoints and debug outputs are Git-ignored.
+
+## Installation
+
+Measured platform: Apple M4 Max MacBook Pro, 36 GB unified memory, Python 3.14, PyTorch MPS. Actual package versions are pinned and recorded in the run metadata.
+
+```bash
+cd assignments/assignment-3/source
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-lock.txt
+python -m pytest tests -q
+```
+
+CPU/CUDA are explicit alternatives with different timing/numerical behavior. An explicitly requested unavailable accelerator fails rather than silently falling back.
+
+## Data preparation
+
+```bash
+python main.py --stage prepare --device mps
+python main.py --stage extract --device mps
+```
+
+The official listing shards, image metadata and original main images are downloaded automatically. An optional `--data-root PATH` reuses an existing cache. Preparation records source hashes, missing/corrupt records, dimensions, byte/pixel duplicates and perceptual-hash candidates across the five-class candidate pool.
+
+Canonical products prefer the US marketplace. Families connect shared images, normalized titles and specific brand/model values. Empty/generic model identifiers are ignored. Conservatively group **all pHash-distance ≤4 candidates** before splitting; this can over-group similar products. Exclude mixed-category components. Cap Grocery at 3,000 using complete groups.
+
+StratifiedGroupKFold (10 folds, seed 42) assigns fold 0 to test, fold 1 to validation and the rest to training. Actual counts are in `results/eda_class_counts.csv`; preliminary proposal counts can change after the full media audit. No entity/family spans partitions.
+
+Preparation validates and reuses the frozen tracked manifest, downloads its images on a clean clone, and verifies every image checksum without changing the split. To independently regenerate selection, archive the tracked manifests, rerun preparation from the recorded source inventory, and compare the regenerated manifest checksum before accepting it. Never change selection after test inspection.
+
+Images become RGB, aspect-preserving white-padded 224×224 tensors with ImageNet normalization. Original titles use DistilBERT tokenization, attention masks and at most 64 tokens. IDs, category fields and grouping keys never enter the model. Feature-cache keys cover content, split, preprocessing, encoder revision and dependency versions.
+
+## Training and evaluation
+
+After full preparation, run the isolated debugging pipeline:
+
+```bash
+python main.py --stage extract --debug --device mps
+python main.py --stage train --debug --device mps
+python main.py --stage evaluate --debug --device mps
+python main.py --stage analyze --debug --device mps
+```
+
+Debug uses at most 10/3/3 pairs per class, two epochs and seed 42; final outputs remain separate. Commit measured source/configuration before full training:
+
+```bash
+python main.py --stage train --milestone m3 --device mps
+python main.py --stage evaluate --milestone m3 --device mps
+python main.py --stage analyze --milestone m3 --device mps
+```
+
+Finish all training and validation-based selection before evaluating final test checkpoints. `--milestone m2` restricts execution to both unimodal models and concatenation; `m3`/`all` includes learned and fixed gating. `--stage all` runs preparation through analysis. Stages reuse completed data/features; incomplete training restarts rather than being treated as complete.
+
+| Configuration | Trainable method |
+|---|---|
+| Image only | ResNet-18 512-dimensional features → linear five-class head |
+| Text only | DistilBERT masked-mean 768-dimensional features → linear head |
+| Concatenation | Concatenated features → 256-unit ReLU MLP → classifier |
+| Learned gate | Separate 256-dimensional tanh projections → sigmoid vector gate → classifier |
+| Fixed gate | Same projections/classifier; fixed equal modality weights |
+
+Encoders are frozen pretrained library implementations, kept in evaluation mode; heads, alignment, fusion, training/evaluation and analysis are implemented for the assignment. No auxiliary encoder loss or backbone fine-tuning is used. Learned fusion is `g*h_image+(1-g)*h_text`; the ablation fixes `g=0.5` and retrains the remaining head.
+
+All five models use seeds 42/43/44, fixed split seed 42, training-only class-weighted cross-entropy (`N/(5*n_class)`), AdamW (`lr=1e-3`, weight decay `1e-4`), batch 32 and 20 epochs. No augmentation, scheduler or early stopping. Select maximum validation macro-F1, then lower validation loss, then earlier epoch.
+
+Hypotheses, changed/fixed factors and decision criteria follow proposal section 6. Compare modalities, concatenation against unimodal models, gated against concatenated fusion, and learned against fixed gating. Keep data, encoder features, optimizer, loss, schedule and checkpoint rules fixed; account for parameter differences. Fusion need not beat the stronger unimodal model.
+
+## Recorded outputs
+
+- `comparison_summary.csv`: seed-42 comparison with validation/test metrics, parameters, head training and latency.
+- `comparison_runs.csv`, `comparison_aggregate.csv`: all seeds and mean/sample standard deviation; never choose a seed using test results.
+- `runs/<run_id>/`: epoch history, provenance, checkpoint hash, test predictions/probabilities and per-class metrics.
+- `ablation_gate_summary.csv`: learned/fixed gate comparisons.
+- `modality_interaction_*.csv`: agreement, rescue, disagreement and fusion-failure counts and IDs.
+- `modality_removal_diagnostics.csv`: inference interventions, separate from trained unimodal baselines. Gated heads bypass the removed branch; both absent means abstain.
+- `compute_summary.csv`: synchronized warm-up timing of encoders/head and end-to-end cached-disk decode, preprocessing, tokenization and transfer; network downloads excluded.
+- EDA, curves, confusion matrices, three-tier predictions and modality-interaction grids are PNG figures with source-image attribution.
+
+Feature extraction is a shared cost, reported separately from head training. MPS live allocation is not peak VRAM; unsupported allocator peaks remain null. Unified memory differs from dedicated GPU memory. MPS results can differ numerically across devices/runtime versions despite seeding.
+
+Checkpoints: `checkpoints/<model>_seed<seed>_best.pth`. Reconstruct using the recorded manifest, pretrained revisions, dependency lock and training commands. Each run records source commit, configuration, logs and checkpoint hash; evaluation reloads and checks predictions.
+
+## License and final deliverables
+
+ABO images/listings: © Amazon.com, [CC BY 4.0](https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/LICENSE-CC-BY-4.0.txt). Dataset: Collins et al., *ABO: Dataset and Benchmarks for Real-World 3D Object Understanding*, CVPR 2022. [Official source](https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/index.html). Figures resize/arrange source images and add annotations. Architecture citations appear in the [proposal](../proposal/dataset.md#references).
+
+**Report, slides, YouTube presentation and LMS submission:** the group will supply these later. LMS report filename: `MobyDick_A3_Report.pdf`. All four members must participate in a public/unlisted video titled `CO3133-Semester-261 – Group MobyDick – Assignment 3`, including modality support/conflict discussion. Include AI disclosure in the final report. Overall M3 remains incomplete until these deliverables and final student review are finished.

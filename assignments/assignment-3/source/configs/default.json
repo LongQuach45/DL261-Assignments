@@ -1,0 +1,21 @@
+{
+  "classes": ["CHAIR", "GROCERY", "RUG", "SHOES", "SOFA"],
+  "models": ["image_only", "text_only", "concat", "gated", "fixed_gate"],
+  "seeds": [42, 43, 44],
+  "split_seed": 42,
+  "epochs": 20,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "image_size": 224,
+  "max_tokens": 64,
+  "hidden_dim": 256,
+  "grocery_cap": 3000,
+  "text_model": "distilbert/distilbert-base-uncased",
+  "text_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "image_weights": "IMAGENET1K_V1",
+  "precision": "float32",
+  "scheduler": "none",
+  "early_stopping": false,
+  "approval": "Approved; confirmed by Quach Kien Long in the implementation planning conversation"
+}

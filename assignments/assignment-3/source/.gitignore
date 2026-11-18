@@ -1,0 +1,10 @@
+data/
+cache/
+checkpoints/
+checkpoints_debug/
+results_debug/
+manifests_debug/
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
