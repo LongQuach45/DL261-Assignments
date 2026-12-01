@@ -1,4 +1,4 @@
-"""CO3133 A3 command line: prepare -> extract -> train -> evaluate -> analyze."""
+"""CO3133 A3: prepare -> extract -> train -> evaluate -> analyze -> interpret."""
 import argparse
 import json
 import subprocess
@@ -17,12 +17,14 @@ ROOT = Path(__file__).resolve().parent
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stage', choices=['prepare', 'extract', 'train', 'evaluate', 'analyze', 'all'], default='all')
+    parser.add_argument('--stage', choices=['prepare', 'extract', 'train', 'evaluate', 'analyze', 'interpret', 'all'], default='all')
     parser.add_argument('--milestone', choices=['m2', 'm3', 'all'], default='all')
     parser.add_argument('--config', type=Path, default=ROOT / 'configs/default.json')
     parser.add_argument('--data-root', type=Path, default=ROOT / 'data')
     parser.add_argument('--device', choices=['auto', 'mps', 'cpu', 'cuda'], default='auto')
     parser.add_argument('--debug', action='store_true')
+    parser.add_argument('--attribution-steps', type=int, default=64, help='Initial integrated-gradients quadrature points')
+    parser.add_argument('--attribution-max-steps', type=int, default=512, help='Maximum adaptive IG quadrature points')
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
     device = device_for(args.device)
@@ -32,6 +34,8 @@ def main():
     manifests = ROOT / 'manifests'
     results.mkdir(exist_ok=True)
     stages = ['prepare', 'extract', 'train', 'evaluate', 'analyze'] if args.stage == 'all' else [args.stage]
+    if args.stage == 'all' and args.milestone != 'm2':
+        stages.append('interpret')
     if 'prepare' in stages:
         if args.debug:
             raise ValueError('Prepare/freeze full data first, then run --debug --stage extract/train/evaluate/analyze')
@@ -54,6 +58,13 @@ def main():
         config['epochs'], config['seeds'] = 2, [42]
     if args.milestone == 'm2':
         config['models'] = config['models'][:3]
+    if args.stage == 'interpret':
+        if args.milestone == 'm2':
+            raise ValueError('Multimodal interpretability requires the M3 gated-fusion checkpoint')
+        from interpretability import run_interpretability
+        run_interpretability(rows, config, device, args.data_root, results,
+            steps=args.attribution_steps, max_steps=args.attribution_max_steps)
+        return
     resolved_path = ROOT / 'cache/resolved_encoders.json'
     if resolved_path.exists():
         resolved = json.loads(resolved_path.read_text())
@@ -110,6 +121,10 @@ def main():
     if 'analyze' in stages:
         from analysis import analyze
         analyze(rows, features, config, device, args.data_root, results, encoders)
+    if 'interpret' in stages:
+        from interpretability import run_interpretability
+        run_interpretability(rows, config, device, args.data_root, results,
+            steps=args.attribution_steps, max_steps=args.attribution_max_steps, encoders=encoders)
 
 
 if __name__ == '__main__':
