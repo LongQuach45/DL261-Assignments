@@ -89,9 +89,19 @@ Generate explanations directly from the existing seed-42 checkpoints:
 python main.py --stage interpret --device mps
 ```
 
-The stage selects the first test ID for agreement, rescue in each direction, a non-swatch failure and a swatch failure. Each row uses the **gated model's predicted-class logit as the common target**. It compares image-only and gated-fusion Grad-CAM at ResNet-18 `layer4[-1]`, plus text-only and gated-fusion integrated gradients of title word embeddings. The companion modality is held fixed for each fusion explanation.
+The stage selects the first test ID for agreement, rescue in each direction, a non-swatch failure and a swatch failure. Each example uses the **gated model's predicted-class logit as the common target**. It compares image-only and gated-fusion Grad-CAM at ResNet-18 `layer4[-1]`, plus text-only and gated-fusion integrated gradients of title word embeddings. The companion modality is held fixed for each fusion explanation.
 
 The text baseline replaces ordinary word embeddings with PAD embeddings while keeping special tokens, attention masks and positions fixed. Signed subword contributions are summed for word highlighting. Gauss–Legendre integration starts at 64 points and doubles up to 512 when the completeness residual exceeds `0.01 + 0.01 × |logit difference|`; CLI flags `--attribution-steps` and `--attribution-max-steps` control these values. Grad-CAM colors are normalized per image; text colors are relative within each panel. Raw signed scores and completeness checks accompany the figures.
+
+For LaTeX, use the PDF versions of `eda_samples`, `modality_conflict`, `gradcam_comparison` and `token_attribution_comparison` in `results/`. These figures are laid out at 6.4 inches wide, with embedded fonts and 300 dpi PNG companions. Include them at full text width:
+
+`eda_samples` shows source image–title pairs, native pixel dimensions and class labels. `preprocessed_batch` shows the image branch's resized, white-padded 224×224 inputs, denormalized for display.
+
+```latex
+\includegraphics[width=\linewidth]{gradcam_comparison.pdf}
+```
+
+`report_figures.render_saved_figures(data_root, results, manifest, classes)` regenerates these four layouts from the original images and saved predictions/attributions.
 
 This stage reconnects frozen encoders to the trained heads with gradients enabled for inputs/embeddings. It performs no optimizer updates. Saved probabilities are reconciled with the reconnected model; model states, checkpoints, manifests, primary metric tables and predictions are checksum-checked for invariance. No feature cache is needed for this standalone stage.
 

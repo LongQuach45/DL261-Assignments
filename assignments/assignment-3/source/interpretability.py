@@ -2,17 +2,12 @@
 import csv
 import hashlib
 import json
-import re
-import textwrap
 from datetime import datetime, timezone
 from pathlib import Path
 
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
 import numpy as np
 import torch
-from matplotlib.colors import Normalize
+from report_figures import word_scores
 
 from data import image_tensor
 from models import Encoders, masked_mean
@@ -118,77 +113,10 @@ def baseline_token_ids(ids, mask, special_ids, pad_id):
     return torch.where(ordinary, torch.full_like(ids, pad_id), ids)
 
 
-def word_scores(title, offsets, attributions):
-    words = []
-    for match in re.finditer(r'\S+', title):
-        indices = [i for i, (start, end) in enumerate(offsets) if end > start and max(start, match.start()) < min(end, match.end())]
-        if indices:
-            words.append((match.group(), float(sum(attributions[i] for i in indices))))
-    return words
-
-
-def draw_words(ax, words):
-    ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis('off')
-    renderer = ax.figure.canvas.get_renderer()
-    width = ax.get_window_extent(renderer=renderer).width
-    line_height = (11 * ax.figure.dpi / 72 * 1.7) / ax.get_window_extent(renderer=renderer).height
-    scale = max((abs(v) for _, v in words), default=1.0) or 1.0
-    x, y = .02, .82
-    for word, value in words:
-        artist = ax.text(0, 0, word, fontsize=11)
-        word_width = (artist.get_window_extent(renderer=renderer).width + 14) / width
-        artist.remove()
-        if x + word_width > .98:
-            x, y = .02, y - line_height
-        normalized = value / scale
-        color = plt.get_cmap('RdBu_r')(.5 + .5 * normalized)
-        ax.text(x, y, word, fontsize=11, va='center', transform=ax.transAxes,
-            color='white' if abs(normalized) > .65 else '#132233',
-            bbox=dict(facecolor=color, edgecolor='white', boxstyle='round,pad=0.28'))
-        x += word_width
-
-
 def plot_attributions(examples, maps, tokens, predictions, classes, results):
-    n = len(examples)
-    fig, axes = plt.subplots(n, 3, figsize=(13, 3.8 * n), squeeze=False)
-    for i, row in enumerate(examples):
-        item_id = row['item_id']
-        pixels = maps[item_id + '__rgb']
-        axes[i, 0].imshow(pixels)
-        title = '\n'.join(textwrap.wrap(row['title'], 42))
-        axes[i, 0].set_title(f'{row["case"].replace("_", " ")} · {item_id}\nTrue: {row["label"]}; target: {row["target"]}\n{title}', fontsize=9)
-        for column, kind in [(1, 'image_only'), (2, 'gated')]:
-            cam = maps[item_id + '__' + kind + '__cam']
-            prediction = predictions[kind][item_id]
-            axes[i, column].imshow(pixels)
-            if cam.max() > 0:
-                axes[i, column].imshow(cam, cmap='jet', alpha=.42, vmin=0, vmax=1)
-            target_probability = float(prediction['p_' + row['target']])
-            axes[i, column].set_title(f'{"Image only" if kind == "image_only" else "Gated fusion"}\nPred: {prediction["pred_label"]} ({float(prediction["confidence"]):.3f}) · P(target)={target_probability:.3f}' + ('\nNo positive CAM' if cam.max() == 0 else ''), fontsize=10)
-        for ax in axes[i]:
-            ax.axis('off')
-    fig.suptitle('Grad-CAM: image-only vs. gated fusion\nShared target per row = fusion prediction; text held fixed for fusion\nImages © Amazon.com / ABO / CC BY 4.0; resized and annotated', fontsize=13)
-    fig.tight_layout(rect=[0, .025, 1, .96], h_pad=3)
-    bar_ax = fig.add_axes([.34, .013, .32, .007])
-    fig.colorbar(plt.cm.ScalarMappable(norm=Normalize(0, 1), cmap='jet'), cax=bar_ax, orientation='horizontal', label='Positive target evidence · independently normalized per map')
-    fig.savefig(Path(results) / 'gradcam_comparison.png', dpi=160, bbox_inches='tight'); plt.close(fig)
-
-    fig, axes = plt.subplots(n, 2, figsize=(14, 2.1 * n + 1), squeeze=False)
-    fig.subplots_adjust(left=.04, right=.98, top=.85, bottom=.14, hspace=.7, wspace=.12)
-    fig.canvas.draw()
-    for i, row in enumerate(examples):
-        for column, kind in enumerate(['text_only', 'gated']):
-            chosen = [t for t in tokens if t['item_id'] == row['item_id'] and t['model'] == kind]
-            offsets = [(int(t['start']), int(t['end'])) for t in chosen]
-            values = [float(t['attribution']) for t in chosen]
-            draw_words(axes[i, column], word_scores(row['title'], offsets, values))
-            prediction = predictions[kind][row['item_id']]
-            axes[i, column].set_title(f'{row["case"].replace("_", " ")} · {row["item_id"]}\n{"Text only" if kind == "text_only" else "Gated fusion"}: {prediction["pred_label"]} ({float(prediction["confidence"]):.3f})\nTrue: {row["label"]}; shared target: {row["target"]}', fontsize=10)
-    fig.suptitle('Title-token integrated gradients: text-only vs. gated fusion\nPadding-word-embedding baseline; attention mask/positions fixed; image held fixed for fusion', fontsize=13)
-    bar_ax = fig.add_axes([.32, .065, .36, .012])
-    fig.colorbar(plt.cm.ScalarMappable(norm=Normalize(-1, 1), cmap='RdBu_r'), cax=bar_ax, orientation='horizontal', label='Signed target-logit contribution · blue negative / red positive · relative within panel')
-    fig.text(.5, .008, 'Titles © Amazon.com / ABO / CC BY 4.0; highlighting and annotations added', ha='center', fontsize=9)
-    fig.savefig(Path(results) / 'token_attribution_comparison.png', dpi=160, bbox_inches='tight'); plt.close(fig)
+    from report_figures import plot_gradcam, plot_tokens
+    plot_gradcam(examples, maps, predictions, Path(results) / 'gradcam_comparison.png')
+    plot_tokens(examples, tokens, predictions, Path(results) / 'token_attribution_comparison.png')
 
 
 def render_saved_attributions(results):
@@ -203,6 +131,7 @@ def render_saved_attributions(results):
         maps = {key: archive[key] for key in archive.files}
     plot_attributions(read_csv(output / 'selection.csv'), maps, read_csv(output / 'token_attributions.csv'), predictions, metadata['classes'], results)
     metadata['figure_render_source_sha256'] = file_hash(__file__)
+    metadata['figure_layout_source_sha256'] = file_hash(Path(__file__).with_name('report_figures.py'))
     metadata['figure_rendered_at_utc'] = datetime.now(timezone.utc).isoformat()
     save_json(output / 'metadata.json', metadata)
 

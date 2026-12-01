@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-12-01T18:50:33.298259+00:00",
+  "renderer": "report_figures.py",
+  "renderer_sha256": "cec54486cede20d9e9a4c51e67cc9ea98c5346260d450d513d9060855d1809af",
+  "physical_width_inches": 6.4,
+  "png_dpi": 300,
+  "figures": {
+    "eda_samples": {
+      "png_sha256": "1dcd322db89fc8887efff214017bc83f89e647ba566f40d9e7012c760529a048",
+      "pdf_sha256": "1458320f191848d3f02d511b53fd729eb86049fbb0b1706d786ea0a2db15f1fa",
+      "pdf_page_size": "460.8 x 411.84 pts",
+      "embedded_fonts": true
+    },
+    "modality_conflict": {
+      "png_sha256": "ddc187adf9453046def2a4a9074ac4af18cadb5210822cc6748f91791082a32c",
+      "pdf_sha256": "5219d0597b9e310df75a701696d5504f56ca02923b4b29ea1d29f02e79ba9ceb",
+      "pdf_page_size": "460.8 x 455.04 pts",
+      "embedded_fonts": true
+    },
+    "gradcam_comparison": {
+      "png_sha256": "b377230d552be778e7aac77819441163e1bdc4d179ac57087fea1948e9fee1e1",
+      "pdf_sha256": "b4b4dcee2a3e8bc250b09807b4a084e2712dff2c92dbd6ee4132d8f48243e633",
+      "pdf_page_size": "460.8 x 450 pts",
+      "embedded_fonts": true
+    },
+    "token_attribution_comparison": {
+      "png_sha256": "3edf76e3c61ae0bdfa779e1f25cd61cf856f5b14d675118ae050a044589b4fc9",
+      "pdf_sha256": "1e5b185f3ecc32f04610c127f656449b18c6f5814e2bbbe477febe1d6b5d7a54",
+      "pdf_page_size": "460.8 x 520.56 pts",
+      "embedded_fonts": true
+    }
+  },
+  "latex_proof": {
+    "pages": 4,
+    "paper": "A4",
+    "text_width_mm": 160,
+    "visually_inspected_pages": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "overflow_warnings": 0
+  },
+  "python_tests_passed": 31,
+  "artifact_verification": "passed",
+  "npm_run_verify": "passed",
+  "protected_result_artifacts_unchanged": 81,
+  "protected_study_artifacts_unchanged": 37,
+  "saved_attributions_and_predictions_unchanged": true,
+  "training_performed": false,
+  "layout_revision": "EDA source image/title/label rows with native dimensions; separator above Original Image",
+  "followup_other_result_files_unchanged": 127
+}

@@ -23,9 +23,10 @@
   "attribution_source_hash_verified": true,
   "figure_render_source_hash_verified": true,
   "figure_sha256": {
-    "gradcam_comparison.png": "91e8a7fd662e0edfa558d69a06c7fad1b91c18c291029be38c36e848a5f811e9",
-    "token_attribution_comparison.png": "4062d69d2a57607939000e00215767122b9ec2c6285f94ec23432ddab03be1f8"
+    "gradcam_comparison.png": "b377230d552be778e7aac77819441163e1bdc4d179ac57087fea1948e9fee1e1",
+    "token_attribution_comparison.png": "3edf76e3c61ae0bdfa779e1f25cd61cf856f5b14d675118ae050a044589b4fc9"
   },
   "website": "Astro type checks, build and content checks passed; plots inspected visually",
-  "publication": "Local commits only; push awaits user authorization"
+  "publication": "Local commits only; push awaits user authorization",
+  "report_layout_validation": "../report_layout_validation.json"
 }

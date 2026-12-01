@@ -83,7 +83,8 @@ def analyze(rows, features, config, device, root, results, encoders=None):
     counts = [dict(Class=c, **{s: sum(r['label'] == c and r['split'] == s for r in rows) for s in ['train', 'validation', 'test']}) for c in classes]
     write_csv(results / 'eda_class_counts.csv', counts)
     samples = [next(r for r in rows if r['label'] == c and r['split'] == 'train') for c in classes]
-    grid(samples, root, results / 'eda_samples.png', 'Training pairs: original image and title', 5)
+    from report_figures import plot_training_pairs, plot_conflict_pairs
+    plot_training_pairs(samples, root, results / 'eda_samples.png')
     fig, axes = plt.subplots(1, 3, figsize=(14, 4))
     axes[0].hist([int(r['width']) for r in rows], bins=30); axes[0].set_xlabel('Image width (pixels)')
     axes[1].hist([int(r['width']) / int(r['height']) for r in rows], bins=30); axes[1].set_xlabel('Width / height')
@@ -160,7 +161,10 @@ def analyze(rows, features, config, device, root, results, encoders=None):
         write_csv(results / 'modality_interaction_summary.csv', [dict(Group=g, Count=n, Rate=n / len(interaction)) for g, n in sorted(frequency.items())])
         for name in ['support', 'conflict']:
             chosen = interaction_examples(test_rows, interaction, name)
-            grid(chosen, root, results / f'modality_{name}.png', f'Modality {name}: prediction-level evidence (not semantic ground truth)')
+            if name == 'conflict':
+                plot_conflict_pairs(chosen, interaction, root, results / 'modality_conflict.png')
+            else:
+                grid(chosen, root, results / f'modality_{name}.png', f'Modality {name}: prediction-level evidence (not semantic ground truth)')
     test_ids = torch.tensor([i for i, r in enumerate(rows) if r['split'] == 'test'])
     diagnostics = []
     for kind in ['concat', 'gated', 'fixed_gate']:
