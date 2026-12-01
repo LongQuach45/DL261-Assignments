@@ -172,7 +172,8 @@ def plot_attributions(examples, maps, tokens, predictions, classes, results):
     fig.colorbar(plt.cm.ScalarMappable(norm=Normalize(0, 1), cmap='jet'), cax=bar_ax, orientation='horizontal', label='Positive target evidence · independently normalized per map')
     fig.savefig(Path(results) / 'gradcam_comparison.png', dpi=160, bbox_inches='tight'); plt.close(fig)
 
-    fig, axes = plt.subplots(n, 2, figsize=(14, 3.1 * n), squeeze=False)
+    fig, axes = plt.subplots(n, 2, figsize=(14, 2.1 * n + 1), squeeze=False)
+    fig.subplots_adjust(left=.04, right=.98, top=.85, bottom=.09, hspace=.7, wspace=.12)
     fig.canvas.draw()
     for i, row in enumerate(examples):
         for column, kind in enumerate(['text_only', 'gated']):
@@ -183,7 +184,6 @@ def plot_attributions(examples, maps, tokens, predictions, classes, results):
             prediction = predictions[kind][row['item_id']]
             axes[i, column].set_title(f'{row["case"].replace("_", " ")} · {row["item_id"]}\n{"Text only" if kind == "text_only" else "Gated fusion"}: {prediction["pred_label"]} ({float(prediction["confidence"]):.3f})\nTrue: {row["label"]}; shared target: {row["target"]}', fontsize=10)
     fig.suptitle('Title-token integrated gradients: text-only vs. gated fusion\nPadding-word-embedding baseline; attention mask/positions fixed; image held fixed for fusion', fontsize=13)
-    fig.subplots_adjust(top=.93, bottom=.06, hspace=.65, wspace=.15)
     bar_ax = fig.add_axes([.32, .025, .36, .012])
     fig.colorbar(plt.cm.ScalarMappable(norm=Normalize(-1, 1), cmap='RdBu_r'), cax=bar_ax, orientation='horizontal', label='Signed target-logit contribution · blue negative / red positive · relative within panel')
     fig.savefig(Path(results) / 'token_attribution_comparison.png', dpi=160, bbox_inches='tight'); plt.close(fig)

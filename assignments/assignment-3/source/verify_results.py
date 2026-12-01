@@ -74,6 +74,39 @@ def verify(root=ROOT):
     compute = read(root / 'results/compute_summary.csv')
     assert {r['Model'] for r in compute} == set(config['models'])
     assert all(float(r['End_to_End_ms_Per_Pair']) > 0 for r in compute)
+    attribution_file = root / 'results/interpretability/metadata.json'
+    if attribution_file.exists():
+        metadata = json.loads(attribution_file.read_text())
+        assert metadata['model_states_unchanged'] and not metadata['training_performed']
+        assert not metadata['parameter_gradients_accumulated']
+        for path, expected in metadata['protected_artifact_sha256'].items():
+            assert file_hash(root / path) == expected, ('Changed protected artifact', path)
+        selected = read(root / 'results/interpretability/selection.csv')
+        assert len({r['item_id'] for r in selected}) == len(selected)
+        primary_gated = next(r for r in summaries if r['Model'] == 'gated' and int(r['Seed']) == 42)
+        gated_predictions = {r['item_id']: r for r in read(root / 'results/runs' / primary_gated['Run_ID'] / 'predictions.csv')}
+        for r in selected:
+            assert r['item_id'] in test and r['split'] == 'test'
+            assert r['target'] == gated_predictions[r['item_id']]['pred_label']
+        attrib = json.loads((root / 'results/interpretability/attribution_summary.json').read_text())
+        assert len(attrib) == 4 * len(selected)
+        token_rows = read(root / 'results/interpretability/token_attributions.csv')
+        with np.load(root / 'results/interpretability/raw_maps.npz') as maps:
+            for r in attrib:
+                if r['method'] == 'Integrated gradients':
+                    assert abs(r['completeness_residual']) <= r['completeness_tolerance']
+                    values = [float(t['attribution']) for t in token_rows if t['item_id'] == r['item_id'] and t['model'] == r['model']]
+                    assert abs(sum(values) - r['attribution_sum']) < 1e-4
+                    raw = maps[r['item_id'] + '__' + r['model'] + '__token_ig']
+                    np.testing.assert_allclose(raw, values, atol=1e-6)
+                else:
+                    cam = maps[r['item_id'] + '__' + r['model'] + '__cam']
+                    assert cam.shape == (224, 224) and np.isfinite(cam).all()
+                    assert cam.min() >= 0 and cam.max() <= 1
+        from PIL import Image
+        for name in ['gradcam_comparison.png', 'token_attribution_comparison.png']:
+            with Image.open(root / 'results' / name) as image:
+                image.verify()
     report = dict(status='Automated implementation/results checks passed; overall M3 deliverables incomplete',
         paired_samples=len(rows), test_samples=len(test), configurations=len(config['models']), runs=len(summaries),
         completed=['Pair/data audit', 'Leakage-aware split', 'Two unimodal baselines', 'Simple and improved fusion',
@@ -84,6 +117,8 @@ def verify(root=ROOT):
             'Presentation slides', 'Public/unlisted YouTube presentation involving all four members',
             'LMS submission: MobyDick_A3_Report.pdf'],
         note='Website build, link checks and unit tests have separate execution records; no publication or submission is implied.')
+    if attribution_file.exists():
+        report['completed'].append('Post-training image Grad-CAM and text integrated-gradients attribution')
     save_json(root / 'results/handbook_check.json', report)
     print(json.dumps(report, indent=2))
     return report
