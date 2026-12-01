@@ -1,21 +1,21 @@
 {
   "status": "passed",
-  "checked_at_utc": "2026-12-01T18:50:33.298259+00:00",
+  "checked_at_utc": "2026-12-01T19:10:16.220746+00:00",
   "renderer": "report_figures.py",
-  "renderer_sha256": "cec54486cede20d9e9a4c51e67cc9ea98c5346260d450d513d9060855d1809af",
+  "renderer_sha256": "6ff97555c59ac8b6996fb3c8bff630519dcb983a17a7dddefe4ab2054ad43990",
   "physical_width_inches": 6.4,
   "png_dpi": 300,
   "figures": {
     "eda_samples": {
-      "png_sha256": "1dcd322db89fc8887efff214017bc83f89e647ba566f40d9e7012c760529a048",
-      "pdf_sha256": "1458320f191848d3f02d511b53fd729eb86049fbb0b1706d786ea0a2db15f1fa",
-      "pdf_page_size": "460.8 x 411.84 pts",
+      "png_sha256": "04703b01557ec8e1692f0c47ae6d942f67097a5361c729df23ebf19d6b41e1f2",
+      "pdf_sha256": "53503e01abd9be5f7cdc7781cc9962bb8bd0c3a5252fe25afb49aad614ee9489",
+      "pdf_page_size": "460.8 x 276.48 pts",
       "embedded_fonts": true
     },
     "modality_conflict": {
-      "png_sha256": "ddc187adf9453046def2a4a9074ac4af18cadb5210822cc6748f91791082a32c",
-      "pdf_sha256": "5219d0597b9e310df75a701696d5504f56ca02923b4b29ea1d29f02e79ba9ceb",
-      "pdf_page_size": "460.8 x 455.04 pts",
+      "png_sha256": "608b25e0daf71500fa1e46a609da354d4d63873586a9ed7614242f2b48e1cddd",
+      "pdf_sha256": "de7b328f9e79d93ca3f6a4052d809123d7162b3e756e8d36e48480f7e5414684",
+      "pdf_page_size": "460.8 x 313.2 pts",
       "embedded_fonts": true
     },
     "gradcam_comparison": {
@@ -50,6 +50,11 @@
   "protected_study_artifacts_unchanged": 37,
   "saved_attributions_and_predictions_unchanged": true,
   "training_performed": false,
-  "layout_revision": "EDA source image/title/label rows with native dimensions; separator above Original Image",
-  "followup_other_result_files_unchanged": 127
+  "layout_revision": "Compact EDA and modality-conflict rows with smaller thumbnails and unchanged font sizes",
+  "followup_other_result_files_unchanged": 127,
+  "compact_other_result_files_unchanged": 129,
+  "figure_height_inches": {
+    "eda_samples": 3.84,
+    "modality_conflict": 4.35
+  }
 }

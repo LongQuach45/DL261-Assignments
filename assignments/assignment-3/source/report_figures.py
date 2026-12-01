@@ -77,26 +77,26 @@ def wrap_label(fig, text, width, size, max_lines=4):
 
 
 def plot_training_pairs(records, root, path):
-    height = .72 + len(records)
+    height = .64 + .64 * len(records)
     fig = canvas(height)
     label(fig, .12, .23, 'Source Image', 9, weight='bold')
     label(fig, 1.30, .23, 'Original Title', 9, weight='bold')
     label(fig, 5.96, .23, 'Label', 9, ha='center', weight='bold')
     rule(fig, .36)
     for i, row in enumerate(records):
-        y = .43 + i
-        ax = panel(fig, .12, y, .98, .77)
+        y = .41 + .64*i
+        ax = panel(fig, .12, y, .98, .43)
         with Image.open(Path(root) / 'images/original' / row['path']) as im:
             width, pixels_high = im.size
             ax.imshow(im.convert('RGB'))
-        label(fig, .61, y+.90, f'{width} × {pixels_high} px', 7.2,
+        label(fig, .61, y+.56, f'{width} × {pixels_high} px', 7.2,
               ha='center', color=MUTED)
-        label(fig, 1.30, y+.15, row['item_id'], 7.2, color=MUTED)
+        label(fig, 1.30, y+.10, row['item_id'], 7.2, color=MUTED)
         title = wrap_label(fig, row['title'], 4.10, 8.5)
-        label(fig, 1.30, y+.31, title, 8.5, va='top', linespacing=1.3)
-        label(fig, 5.96, y+.48, row['label'].title(), 9,
+        label(fig, 1.30, y+.21, title, 8.5, va='top', linespacing=1.3)
+        label(fig, 5.96, y+.32, row['label'].title(), 9,
               ha='center', weight='bold')
-        rule(fig, y+.96)
+        rule(fig, y+.60)
     label(fig, WIDTH/2, height-.10, CREDIT, 6.8, ha='center', color=MUTED)
     save(fig, path)
 
@@ -118,7 +118,7 @@ def render_saved_figures(data_root, results, manifest, classes):
 
 def plot_conflict_pairs(records, interactions, root, path):
     lookup = {r['item_id']: r for r in interactions}
-    height = .54 + .79 * len(records) + .25
+    height = .64 + .53 * len(records)
     fig = canvas(height)
     centers = [3.78, 4.49, 5.20, 5.96]
     label(fig, .12, .22, 'Source image and title', 9, weight='bold')
@@ -126,21 +126,21 @@ def plot_conflict_pairs(records, interactions, root, path):
         label(fig, x, .22, heading, 8.5, ha='center', weight='bold')
     rule(fig, .36)
     for i, row in enumerate(records):
-        y = .44 + .79*i
-        ax = panel(fig, .10, y, .76, .70)
+        y = .41 + .53*i
+        ax = panel(fig, .10, y, .76, .43)
         with Image.open(Path(root) / 'images/original' / row['path']) as im:
             ax.imshow(im.convert('RGB'))
-        label(fig, .99, y+.12, row['item_id'], 7.2, color=MUTED)
+        label(fig, .99, y+.10, row['item_id'], 7.2, color=MUTED)
         excerpt = textwrap.shorten(row['title'], width=103, placeholder='…')
-        label(fig, .99, y+.24, '\n'.join(textwrap.wrap(excerpt, 34)),
+        label(fig, .99, y+.20, '\n'.join(textwrap.wrap(excerpt, 34)),
               8, va='top', linespacing=1.3)
         v = lookup[row['item_id']]
         values = [v['true_label'], v['image_prediction'], v['text_prediction'], v['fusion_prediction']]
         for j, (x, value) in enumerate(zip(centers, values)):
             color = INK if j == 0 else '#176348' if value == v['true_label'] else '#a33531'
-            label(fig, x, y+.40, value.title(), 8.7, ha='center', color=color,
+            label(fig, x, y+.29, value.title(), 8.7, ha='center', color=color,
                   weight='bold' if j == 3 else 'normal')
-        rule(fig, y+.75)
+        rule(fig, y+.49)
     label(fig, WIDTH/2, height-.10, CREDIT, 6.8, ha='center', color=MUTED)
     save(fig, path)
 
