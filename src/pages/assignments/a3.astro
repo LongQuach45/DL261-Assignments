@@ -15,6 +15,8 @@ import confusion from "../../../assignments/assignment-3/source/results/cm_gated
 import examples from "../../../assignments/assignment-3/source/results/examples_gated.png";
 import support from "../../../assignments/assignment-3/source/results/modality_support.png";
 import conflict from "../../../assignments/assignment-3/source/results/modality_conflict.png";
+import gradcam from "../../../assignments/assignment-3/source/results/gradcam_comparison.png";
+import tokenAttribution from "../../../assignments/assignment-3/source/results/token_attribution_comparison.png";
 const results = readCsv("assignments/assignment-3/source/results/comparison_summary.csv", ["Model","Best_Val_F1","Test_Acc","Test_Macro_F1","Trainable_Params","Train_Time_s"]);
 const aggregates = readCsv("assignments/assignment-3/source/results/comparison_aggregate.csv", ["Model","Metric","Mean","Std","Runs"]).filter((r) => r.Metric === "Test_Macro_F1");
 const counts = readCsv("assignments/assignment-3/source/results/eda_class_counts.csv", ["Class","train","validation","test"]);
@@ -101,11 +103,19 @@ const split = ["train","validation","test"].map((s) => integer(String(metadata.d
         <p>The seed-42 gated model makes {errorCount} errors among {metadata.dataset.split_counts.test} test pairs, concentrated in Chair/Sofa confusion. {swatchErrors} errors have “swatch” in the original title; inspected examples are fabric textures whose parent product type is difficult to infer. Source labels cover accessories as well as whole furniture, so these cases are retained and discussed rather than relabelled after testing.</p>
         <p>Per-class precision, recall, F1, support, confused-pair frequencies and reproducible error-group counts accompany the runs. Follow-up ideas include accessory-aware analysis, training-only seating examples and fusion calibration; none is claimed as a tested improvement here.</p>
         <Figure src={examples} alt="Confident correct, difficult correct and failed gated-fusion predictions with original titles" caption="Seed-42 qualitative prediction grid. Images © Amazon.com, CC BY 4.0; arranged with titles, labels and predictions." />
+        <h3>Image and text attribution</h3>
+        <p>Five shared test pairs cover agreement, rescue in both directions, and furniture/swatch failures. Every panel in a row targets the gated model’s predicted-class logit. <a href="https://arxiv.org/abs/1610.02391">Grad-CAM</a> compares image-only and fusion image evidence; <a href="https://arxiv.org/abs/1703.01365">integrated gradients</a> compares text-only and fusion title-token contributions, with the companion modality held fixed.</p>
+        <p>Text attribution uses a PAD-word-embedding baseline with special tokens, attention masks and positions fixed. Color scales are relative within panels. The saved checkpoints are reused without training; the analysis checks prediction agreement, integration completeness and unchanged model/experiment artifacts.</p>
+        <div class="result-grid">
+          <Figure src={gradcam} alt="Shared ABO test images with image-only and gated-fusion Grad-CAM overlays for agreement, rescue and failure cases" caption="Positive target-logit Grad-CAM evidence, normalized per panel. Images © Amazon.com / ABO / CC BY 4.0; resized and annotated." />
+          <Figure src={tokenAttribution} alt="Signed integrated-gradients word highlights comparing text-only and gated-fusion predictions on the same test pairs" caption="Title-token contributions: red positive, blue negative. Original titles © Amazon.com / ABO / CC BY 4.0; highlighting and annotations added." />
+        </div>
+        <p>Full-resolution figures: <a href={gradcam.src}>image heatmaps</a> · <a href={tokenAttribution.src}>title-token attributions</a>.</p>
       </section>
       <section class="article-section">
         <h2>Limitations and conclusion</h2>
         <p>The study covers five imbalanced product types, English titles, frozen encoders, one family-aware split and three training seeds. Titles may directly reveal product type. Conservative duplicate grouping can remove valid cross-category examples; semantic checks are sampled. MPS results may differ numerically across runtime/device versions.</p>
-        <p>Implementation, recorded experiments and reconstruction instructions are available. Final student review, report, slides, video and LMS submission remain pending; the overall M3 submission is not marked complete.</p>
+        <p>Implementation, recorded experiments and reconstruction instructions are available. Report, slides, video and LMS submission are pending.</p>
       </section>
       <section class="article-section">
         <h2>Assignment-specific AI Usage Disclosure</h2>

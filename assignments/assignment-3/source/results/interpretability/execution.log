@@ -1,0 +1,21 @@
+W1201 23:59:36.015000 97661 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 15501.73it/s]
+[transformers] DistilBertModel LOAD REPORT from: distilbert/distilbert-base-uncased
+Key                     | Status     |  |
+------------------------+------------+--+-
+vocab_layer_norm.weight | UNEXPECTED |  |
+vocab_transform.bias    | UNEXPECTED |  |
+vocab_layer_norm.bias   | UNEXPECTED |  |
+vocab_projector.bias    | UNEXPECTED |  |
+vocab_transform.weight  | UNEXPECTED |  |
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Attributing agreement: B0006Q5UQ2
+Attributing text_rescues_image: B0735SK5N7
+Attributing image_rescues_text: B000MKDKQO
+Attributing fusion_failure_seating: B07KXP7MT7
+Attributing fusion_failure_swatch: B075WXBZG4
+Attribution complete; checkpoints, metrics, predictions and model states unchanged.

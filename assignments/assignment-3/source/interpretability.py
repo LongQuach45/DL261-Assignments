@@ -131,6 +131,7 @@ def draw_words(ax, words):
     ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis('off')
     renderer = ax.figure.canvas.get_renderer()
     width = ax.get_window_extent(renderer=renderer).width
+    line_height = (11 * ax.figure.dpi / 72 * 1.7) / ax.get_window_extent(renderer=renderer).height
     scale = max((abs(v) for _, v in words), default=1.0) or 1.0
     x, y = .02, .82
     for word, value in words:
@@ -138,7 +139,7 @@ def draw_words(ax, words):
         word_width = (artist.get_window_extent(renderer=renderer).width + 14) / width
         artist.remove()
         if x + word_width > .98:
-            x, y = .02, y - .13
+            x, y = .02, y - line_height
         normalized = value / scale
         color = plt.get_cmap('RdBu_r')(.5 + .5 * normalized)
         ax.text(x, y, word, fontsize=11, va='center', transform=ax.transAxes,
@@ -173,7 +174,7 @@ def plot_attributions(examples, maps, tokens, predictions, classes, results):
     fig.savefig(Path(results) / 'gradcam_comparison.png', dpi=160, bbox_inches='tight'); plt.close(fig)
 
     fig, axes = plt.subplots(n, 2, figsize=(14, 2.1 * n + 1), squeeze=False)
-    fig.subplots_adjust(left=.04, right=.98, top=.85, bottom=.09, hspace=.7, wspace=.12)
+    fig.subplots_adjust(left=.04, right=.98, top=.85, bottom=.14, hspace=.7, wspace=.12)
     fig.canvas.draw()
     for i, row in enumerate(examples):
         for column, kind in enumerate(['text_only', 'gated']):
@@ -184,9 +185,26 @@ def plot_attributions(examples, maps, tokens, predictions, classes, results):
             prediction = predictions[kind][row['item_id']]
             axes[i, column].set_title(f'{row["case"].replace("_", " ")} · {row["item_id"]}\n{"Text only" if kind == "text_only" else "Gated fusion"}: {prediction["pred_label"]} ({float(prediction["confidence"]):.3f})\nTrue: {row["label"]}; shared target: {row["target"]}', fontsize=10)
     fig.suptitle('Title-token integrated gradients: text-only vs. gated fusion\nPadding-word-embedding baseline; attention mask/positions fixed; image held fixed for fusion', fontsize=13)
-    bar_ax = fig.add_axes([.32, .025, .36, .012])
+    bar_ax = fig.add_axes([.32, .065, .36, .012])
     fig.colorbar(plt.cm.ScalarMappable(norm=Normalize(-1, 1), cmap='RdBu_r'), cax=bar_ax, orientation='horizontal', label='Signed target-logit contribution · blue negative / red positive · relative within panel')
+    fig.text(.5, .008, 'Titles © Amazon.com / ABO / CC BY 4.0; highlighting and annotations added', ha='center', fontsize=9)
     fig.savefig(Path(results) / 'token_attribution_comparison.png', dpi=160, bbox_inches='tight'); plt.close(fig)
+
+
+def render_saved_attributions(results):
+    """Regenerate figures from saved maps/scores without encoder or gradient execution."""
+    results = Path(results)
+    output = results / 'interpretability'
+    metadata = json.loads((output / 'metadata.json').read_text())
+    primary = {r['model']: r for r in json.loads((results / 'run_index.json').read_text()) if r['seed'] == 42}
+    predictions = {kind: {p['item_id']: p for p in read_csv(results / 'runs' / primary[kind]['run_id'] / 'predictions.csv')}
+        for kind in ['image_only', 'text_only', 'gated']}
+    with np.load(output / 'raw_maps.npz') as archive:
+        maps = {key: archive[key] for key in archive.files}
+    plot_attributions(read_csv(output / 'selection.csv'), maps, read_csv(output / 'token_attributions.csv'), predictions, metadata['classes'], results)
+    metadata['figure_render_source_sha256'] = file_hash(__file__)
+    metadata['figure_rendered_at_utc'] = datetime.now(timezone.utc).isoformat()
+    save_json(output / 'metadata.json', metadata)
 
 
 def run_interpretability(rows, config, device, data_root, results, steps=64, max_steps=512, encoders=None):

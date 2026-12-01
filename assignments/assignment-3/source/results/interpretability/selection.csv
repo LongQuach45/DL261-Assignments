@@ -1,0 +1,6 @@
+item_id,case,label,target,title,image,split
+B0006Q5UQ2,agreement,CHAIR,CHAIR,Strathwood Kapur Adirondack Set,51QN8NF5JKL,test
+B0735SK5N7,text_rescues_image,RUG,RUG,"Amazon Brand – Rivet Geometric Criss-Cross Woven Wool Runner Rug, 2'6"" x 8' Cream",81JZKHJOm3L,test
+B000MKDKQO,image_rescues_text,SOFA,SOFA,"Pinzon Hawthorne Sofa, Ivy",81iAzE5YDzS,test
+B07KXP7MT7,fusion_failure_seating,CHAIR,SOFA,Rivet Abel Mid-Century Accent Chair Fabric and Metal,A1Y12j7PWhL,test
+B075WXBZG4,fusion_failure_swatch,CHAIR,SOFA,"Rivet Ash Grey Swatch, Rivet",B1fq7DFEv-S,test

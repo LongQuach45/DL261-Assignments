@@ -60,6 +60,27 @@ The seed-42 gated model has **9/697 errors (1.29%)**: eight Chair → Sofa and o
 
 Rules and frequencies are reproducible from titles, labels and predictions: [`error_taxonomy_gated.csv`](error_taxonomy_gated.csv). Hypothesized causes are not confirmed by attribution maps or causal interventions. The taxonomy describes this test run rather than an externally validated benchmark taxonomy.
 
+## Image and text attribution
+
+The post-training interpretability stage uses the existing seed-42 image-only, text-only and gated checkpoints. Five test pairs are selected by fixed rules: first ID for agreement, text rescue, image rescue, a non-swatch failure and a swatch failure. All panels within a row target the **gated model's predicted-class logit**, including the wrong class in failure rows.
+
+- **Image Grad-CAM:** the last ResNet-18 residual block (`layer4[-1]`), comparing image-only and gated fusion. Fusion's original title representation is held fixed. Positive maps are normalized independently per panel.
+- **Text integrated gradients:** input word embeddings, comparing text-only and gated fusion. Fusion's image representation is held fixed. The baseline uses PAD word embeddings with special tokens, attention masks and positions unchanged. Signed subword contributions are aggregated into original title words; display colors are relative within each panel.
+
+All ten text attributions passed completeness checks with 64-point Gauss–Legendre quadrature. The largest absolute residual is approximately **0.000503 target-logit units**. Reconnected model probabilities/labels agree with saved predictions. Encoder/head states and all protected checkpoints, primary metric tables, prediction files and split manifests remain unchanged; no training was performed.
+
+| Case | Example | Observation |
+|---|---|---|
+| Agreement | `B0006Q5UQ2` | Both image maps highlight the chair's central seating area. “Adirondack” has a strong positive title contribution toward Chair. |
+| Text rescues image | `B0735SK5N7` | Image-only predicts Chair, with only 3.2% probability for the common Rug target; fusion predicts Rug at 99.1%. The title maps emphasize “Rug” and size-related words; the fusion image map covers a broader part of the runner. |
+| Image rescues text | `B000MKDKQO` | Text-only predicts Chair while image-only and fusion predict Sofa. “Sofa” contributes positively toward the Sofa target in both title maps; the complete text-only score still favors Chair. Image maps localize the sofa's central seating area. |
+| Furniture failure | `B07KXP7MT7` | Fusion predicts Sofa for a Chair. “Chair” has a negative contribution toward the Sofa target, while brand/style terms contribute positively. Image maps emphasize the seat; the title word alone does not determine the final class. |
+| Swatch failure | `B075WXBZG4` | Both image-only and fusion predict Sofa for a Chair-labelled fabric swatch. The maps highlight texture regions and title tokens rather than an isolated parent furniture object, consistent with the taxonomy ambiguity identified in error analysis. |
+
+These explanations are conditional on the chosen target and baseline. Raw maps, signed token values, integration residuals, selection IDs and source/checkpoint hashes are in [`interpretability/`](interpretability/). Figures: [`gradcam_comparison.png`](gradcam_comparison.png) and [`token_attribution_comparison.png`](token_attribution_comparison.png).
+
+Methods: Selvaraju et al., [Grad-CAM](https://arxiv.org/abs/1610.02391), ICCV 2017; Sundararajan et al., [Axiomatic Attribution for Deep Networks](https://arxiv.org/abs/1703.01365), ICML 2017.
+
 ## Missing-modality diagnostics
 
 Removing images from gated fusion gives 76.47% accuracy / 75.69% macro-F1; removing text gives 96.84% / 89.62%. These bypass interventions differ from training independent text/image baselines. Missing raw modalities are excluded from the primary paired dataset; the model was not trained for missingness. Both absent means abstain.

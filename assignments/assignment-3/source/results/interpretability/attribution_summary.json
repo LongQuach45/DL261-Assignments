@@ -1,0 +1,222 @@
+[
+  {
+    "item_id": "B0006Q5UQ2",
+    "case": "agreement",
+    "model": "image_only",
+    "method": "Grad-CAM",
+    "target": "CHAIR",
+    "positive_cam_max": 0.14388158917427063
+  },
+  {
+    "item_id": "B0006Q5UQ2",
+    "case": "agreement",
+    "model": "gated",
+    "method": "Grad-CAM",
+    "target": "CHAIR",
+    "positive_cam_max": 0.0965559110045433
+  },
+  {
+    "item_id": "B0006Q5UQ2",
+    "case": "agreement",
+    "model": "text_only",
+    "method": "Integrated gradients",
+    "target": "CHAIR",
+    "steps": 64,
+    "input_logit": 3.1928935050964355,
+    "baseline_logit": -0.5600162148475647,
+    "logit_difference": 3.7529097199440002,
+    "attribution_sum": 3.752910852432251,
+    "completeness_residual": 1.1324882507324219e-06,
+    "completeness_tolerance": 0.047529097199440005
+  },
+  {
+    "item_id": "B0006Q5UQ2",
+    "case": "agreement",
+    "model": "gated",
+    "method": "Integrated gradients",
+    "target": "CHAIR",
+    "steps": 64,
+    "input_logit": 6.82016658782959,
+    "baseline_logit": 5.027900695800781,
+    "logit_difference": 1.7922658920288086,
+    "attribution_sum": 1.7922662496566772,
+    "completeness_residual": 3.5762786865234375e-07,
+    "completeness_tolerance": 0.027922658920288085
+  },
+  {
+    "item_id": "B0735SK5N7",
+    "case": "text_rescues_image",
+    "model": "image_only",
+    "method": "Grad-CAM",
+    "target": "RUG",
+    "positive_cam_max": 0.048253677785396576
+  },
+  {
+    "item_id": "B0735SK5N7",
+    "case": "text_rescues_image",
+    "model": "gated",
+    "method": "Grad-CAM",
+    "target": "RUG",
+    "positive_cam_max": 0.16165229678153992
+  },
+  {
+    "item_id": "B0735SK5N7",
+    "case": "text_rescues_image",
+    "model": "text_only",
+    "method": "Integrated gradients",
+    "target": "RUG",
+    "steps": 64,
+    "input_logit": 5.917476654052734,
+    "baseline_logit": 0.5779803395271301,
+    "logit_difference": 5.339496314525604,
+    "attribution_sum": 5.339107513427734,
+    "completeness_residual": -0.00038880109786987305,
+    "completeness_tolerance": 0.06339496314525604
+  },
+  {
+    "item_id": "B0735SK5N7",
+    "case": "text_rescues_image",
+    "model": "gated",
+    "method": "Integrated gradients",
+    "target": "RUG",
+    "steps": 64,
+    "input_logit": 6.024933815002441,
+    "baseline_logit": 0.9483177661895752,
+    "logit_difference": 5.076616048812866,
+    "attribution_sum": 5.076200008392334,
+    "completeness_residual": -0.00041604042053222656,
+    "completeness_tolerance": 0.06076616048812866
+  },
+  {
+    "item_id": "B000MKDKQO",
+    "case": "image_rescues_text",
+    "model": "image_only",
+    "method": "Grad-CAM",
+    "target": "SOFA",
+    "positive_cam_max": 0.2523176372051239
+  },
+  {
+    "item_id": "B000MKDKQO",
+    "case": "image_rescues_text",
+    "model": "gated",
+    "method": "Grad-CAM",
+    "target": "SOFA",
+    "positive_cam_max": 0.1625828891992569
+  },
+  {
+    "item_id": "B000MKDKQO",
+    "case": "image_rescues_text",
+    "model": "text_only",
+    "method": "Integrated gradients",
+    "target": "SOFA",
+    "steps": 64,
+    "input_logit": 1.423094630241394,
+    "baseline_logit": -0.0631648600101471,
+    "logit_difference": 1.4862594902515411,
+    "attribution_sum": 1.4862607717514038,
+    "completeness_residual": 1.2814998626708984e-06,
+    "completeness_tolerance": 0.02486259490251541
+  },
+  {
+    "item_id": "B000MKDKQO",
+    "case": "image_rescues_text",
+    "model": "gated",
+    "method": "Integrated gradients",
+    "target": "SOFA",
+    "steps": 64,
+    "input_logit": 4.183527946472168,
+    "baseline_logit": 4.36370325088501,
+    "logit_difference": -0.1801753044128418,
+    "attribution_sum": -0.1801738142967224,
+    "completeness_residual": 1.4901161193847656e-06,
+    "completeness_tolerance": 0.011801753044128418
+  },
+  {
+    "item_id": "B07KXP7MT7",
+    "case": "fusion_failure_seating",
+    "model": "image_only",
+    "method": "Grad-CAM",
+    "target": "SOFA",
+    "positive_cam_max": 0.22233672440052032
+  },
+  {
+    "item_id": "B07KXP7MT7",
+    "case": "fusion_failure_seating",
+    "model": "gated",
+    "method": "Grad-CAM",
+    "target": "SOFA",
+    "positive_cam_max": 0.16153763234615326
+  },
+  {
+    "item_id": "B07KXP7MT7",
+    "case": "fusion_failure_seating",
+    "model": "text_only",
+    "method": "Integrated gradients",
+    "target": "SOFA",
+    "steps": 64,
+    "input_logit": 2.562519073486328,
+    "baseline_logit": 0.5757613182067871,
+    "logit_difference": 1.986757755279541,
+    "attribution_sum": 1.9867414236068726,
+    "completeness_residual": -1.633167266845703e-05,
+    "completeness_tolerance": 0.029867577552795413
+  },
+  {
+    "item_id": "B07KXP7MT7",
+    "case": "fusion_failure_seating",
+    "model": "gated",
+    "method": "Integrated gradients",
+    "target": "SOFA",
+    "steps": 64,
+    "input_logit": 5.81510591506958,
+    "baseline_logit": 1.7214940786361694,
+    "logit_difference": 4.093611836433411,
+    "attribution_sum": 4.0935845375061035,
+    "completeness_residual": -2.7298927307128906e-05,
+    "completeness_tolerance": 0.05093611836433411
+  },
+  {
+    "item_id": "B075WXBZG4",
+    "case": "fusion_failure_swatch",
+    "model": "image_only",
+    "method": "Grad-CAM",
+    "target": "SOFA",
+    "positive_cam_max": 0.05096788331866264
+  },
+  {
+    "item_id": "B075WXBZG4",
+    "case": "fusion_failure_swatch",
+    "model": "gated",
+    "method": "Grad-CAM",
+    "target": "SOFA",
+    "positive_cam_max": 0.05141375586390495
+  },
+  {
+    "item_id": "B075WXBZG4",
+    "case": "fusion_failure_swatch",
+    "model": "text_only",
+    "method": "Integrated gradients",
+    "target": "SOFA",
+    "steps": 64,
+    "input_logit": 3.3790416717529297,
+    "baseline_logit": 0.3466269075870514,
+    "logit_difference": 3.0324147641658783,
+    "attribution_sum": 3.032168388366699,
+    "completeness_residual": -0.00024637579917907715,
+    "completeness_tolerance": 0.040324147641658786
+  },
+  {
+    "item_id": "B075WXBZG4",
+    "case": "fusion_failure_swatch",
+    "model": "gated",
+    "method": "Integrated gradients",
+    "target": "SOFA",
+    "steps": 64,
+    "input_logit": 7.3898606300354,
+    "baseline_logit": 2.2140510082244873,
+    "logit_difference": 5.175809621810913,
+    "attribution_sum": 5.175307273864746,
+    "completeness_residual": -0.0005023479461669922,
+    "completeness_tolerance": 0.06175809621810913
+  }
+]

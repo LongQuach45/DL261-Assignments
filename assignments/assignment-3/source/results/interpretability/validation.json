@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "examples": 5,
+  "image_maps": 10,
+  "text_attributions": 10,
+  "python_tests": {
+    "tests": 31,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "responsive_browser_checks": 32,
+  "full_resolution_links": "Both PNGs returned 200 in all tested layouts/themes",
+  "max_absolute_completeness_residual": 0.0005023479461669922,
+  "quadrature_points": [
+    64
+  ],
+  "model_states_unchanged": true,
+  "protected_artifact_files": 37,
+  "protected_artifacts_unchanged": true,
+  "training_performed": false,
+  "attribution_code_commit": "68e0c13c2595b3b3919e506aba0cec1c0c1b31cb",
+  "attribution_source_hash_verified": true,
+  "figure_render_source_hash_verified": true,
+  "figure_sha256": {
+    "gradcam_comparison.png": "91e8a7fd662e0edfa558d69a06c7fad1b91c18c291029be38c36e848a5f811e9",
+    "token_attribution_comparison.png": "4062d69d2a57607939000e00215767122b9ec2c6285f94ec23432ddab03be1f8"
+  },
+  "website": "Astro type checks, build and content checks passed; plots inspected visually",
+  "publication": "Local commits only; push awaits user authorization"
+}

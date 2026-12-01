@@ -18,7 +18,8 @@
     "Missing-modality diagnostics",
     "Compute cost",
     "Source/configuration/checkpoint/log provenance",
-    "Reconstruction instructions"
+    "Reconstruction instructions",
+    "Post-training image Grad-CAM and text integrated-gradients attribution"
   ],
   "pending": [
     "Final student verification",

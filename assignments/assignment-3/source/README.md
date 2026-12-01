@@ -16,6 +16,7 @@ source/
 ├── models/                    # Frozen encoders, unimodal heads and fusion designs
 ├── trainer.py                 # Train, validation selection and checkpoint evaluation
 ├── analysis.py                # EDA, interactions, errors, ablation, figures and timing
+├── interpretability.py        # Checkpoint Grad-CAM and title integrated gradients
 ├── utils.py                   # Seeds, hashes, serialization and device synchronization
 ├── main.py                    # Stage/milestone CLI
 ├── tests/                     # Offline correctness and integration tests
@@ -78,7 +79,23 @@ python main.py --stage evaluate --milestone m3 --device mps
 python main.py --stage analyze --milestone m3 --device mps
 ```
 
-Finish all training and validation-based selection before evaluating final test checkpoints. `--milestone m2` restricts execution to both unimodal models and concatenation; `m3`/`all` includes learned and fixed gating. `--stage all` runs preparation through analysis. Stages reuse completed data/features; incomplete training restarts rather than being treated as complete.
+Finish all training and validation-based selection before evaluating final test checkpoints. `--milestone m2` restricts execution to both unimodal models and concatenation; `m3`/`all` includes learned and fixed gating. `--stage all` runs preparation through analysis and, for M3, post-training attribution. Stages reuse completed data/features; incomplete training restarts rather than being treated as complete.
+
+### Image and text interpretability
+
+Generate explanations directly from the existing seed-42 checkpoints:
+
+```bash
+python main.py --stage interpret --device mps
+```
+
+The stage selects the first test ID for agreement, rescue in each direction, a non-swatch failure and a swatch failure. Each row uses the **gated model's predicted-class logit as the common target**. It compares image-only and gated-fusion Grad-CAM at ResNet-18 `layer4[-1]`, plus text-only and gated-fusion integrated gradients of title word embeddings. The companion modality is held fixed for each fusion explanation.
+
+The text baseline replaces ordinary word embeddings with PAD embeddings while keeping special tokens, attention masks and positions fixed. Signed subword contributions are summed for word highlighting. Gauss–Legendre integration starts at 64 points and doubles up to 512 when the completeness residual exceeds `0.01 + 0.01 × |logit difference|`; CLI flags `--attribution-steps` and `--attribution-max-steps` control these values. Grad-CAM colors are normalized per image; text colors are relative within each panel. Raw signed scores and completeness checks accompany the figures.
+
+This stage reconnects frozen encoders to the trained heads with gradients enabled for inputs/embeddings. It performs no optimizer updates. Saved probabilities are reconciled with the reconnected model; model states, checkpoints, manifests, primary metric tables and predictions are checksum-checked for invariance. No feature cache is needed for this standalone stage.
+
+Methods: Selvaraju et al., [Grad-CAM](https://arxiv.org/abs/1610.02391), ICCV 2017; Sundararajan et al., [Integrated Gradients](https://arxiv.org/abs/1703.01365), ICML 2017. These are conditional explanations for the selected target and baseline.
 
 | Configuration | Trainable method |
 |---|---|
@@ -98,7 +115,7 @@ Hypotheses, changed/fixed factors and decision criteria follow proposal section 
 
 Final media-validated scope: **5,851 pairs**, split **4,642 / 512 / 697**, with five classes and disjoint family groups. All 15 measured runs finished. Seed-42 gated fusion achieves **98.71% accuracy / 93.99% macro-F1**; fixed gating has the higher three-seed mean macro-F1 (**93.97%** versus **93.39%**). Adaptive gating therefore has no demonstrated benefit in this study.
 
-Read [experimental findings and limitations](results/DISCUSSION.md) and the [handbook completion check](results/handbook_check.json). The latter lists outstanding group deliverables; it does not label the entire M3 submission complete.
+Read [experimental findings and limitations](results/DISCUSSION.md) and the [handbook completion check](results/handbook_check.json) for results and remaining deliverables.
 
 - `comparison_summary.csv`: seed-42 comparison with validation/test metrics, parameters, head training and latency.
 - `comparison_runs.csv`, `comparison_aggregate.csv`: all seeds and mean/sample standard deviation; never choose a seed using test results.
@@ -108,10 +125,11 @@ Read [experimental findings and limitations](results/DISCUSSION.md) and the [han
 - `modality_removal_diagnostics.csv`: inference interventions, separate from trained unimodal baselines. Gated heads bypass the removed branch; both absent means abstain.
 - `compute_summary.csv`: synchronized warm-up timing of encoders/head and end-to-end cached-disk decode, preprocessing, tokenization and transfer; network downloads excluded.
 - EDA, curves, confusion matrices, three-tier predictions and modality-interaction grids are PNG figures with source-image attribution.
+- `gradcam_comparison.png`, `token_attribution_comparison.png`: paired image/text attribution figures; `interpretability/` contains selection IDs, token scores, raw maps, completeness checks and provenance.
 - `error_taxonomy_<model>.csv`: reproducible swatch-title, other seating and remaining confusion groups; interpretations and improvement ideas are in `DISCUSSION.md`.
 - `test-results.xml`, `browser-check.json`, `handbook_check.json`, and `execution.log`: verification and full measured-pipeline execution records.
 
-Reconcile all final artifacts independently with `python verify_results.py`. Browser checks cover the local production build; public deployment remains a separate step.
+Reconcile all final artifacts independently with `python verify_results.py`. Browser checks cover the production build.
 
 Feature extraction is a shared cost, reported separately from head training. MPS live allocation is not peak VRAM; unsupported allocator peaks remain null. Unified memory differs from dedicated GPU memory. MPS results can differ numerically across devices/runtime versions despite seeding.
 
@@ -119,10 +137,10 @@ Checkpoints: `checkpoints/<model>_seed<seed>_best.pth`. Reconstruct using the re
 
 ## Academic Integrity and AI Usage Disclosure
 
-[`AI_USAGE.md`](AI_USAGE.md) follows the A1/A2 pattern: four group-confirmed Google Gemini records for Le Quoc Binh—data/EDA; Quach Kien Long—models/training and compute on Apple M4 Max/MPS; Le Thanh Lam—ablation/modality analysis; To Nha Vy—qualitative results/documentation. A fifth record documents Quach Kien Long's OpenAI Codex (GPT-6.1 Sol) use for implementation, experiment execution, testing and repository review. Source documentation, manifests, predictions, checkpoint hashes, CSVs, tests and local builds support the recorded project checks.
+[`AI_USAGE.md`](AI_USAGE.md) documents four Google Gemini records for Le Quoc Binh—data/EDA; Quach Kien Long—models/training and compute on Apple M4 Max/MPS; Le Thanh Lam—ablation/modality analysis; To Nha Vy—qualitative results/documentation. A fifth record documents Quach Kien Long's OpenAI Codex (GPT-6.1 Sol) use for implementation, experiment execution, testing and repository review. Source documentation, manifests, predictions, checkpoint hashes, CSVs, tests and local builds support the recorded project checks.
 
 ## License and final deliverables
 
 ABO images/listings: © Amazon.com, [CC BY 4.0](https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/LICENSE-CC-BY-4.0.txt). Dataset: Collins et al., *ABO: Dataset and Benchmarks for Real-World 3D Object Understanding*, CVPR 2022. [Official source](https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/index.html). Figures resize/arrange source images and add annotations. Architecture citations appear in the [proposal](../proposal/dataset.md#references).
 
-**Report, slides, YouTube presentation and LMS submission:** the group will supply these later. LMS report filename: `MobyDick_A3_Report.pdf`. All four members must participate in a public/unlisted video titled `CO3133-Semester-261 – Group MobyDick – Assignment 3`, including modality support/conflict discussion. Include AI disclosure in the final report. Overall M3 remains incomplete until these deliverables and final student review are finished.
+**Report, slides, YouTube presentation and LMS submission:** pending. LMS report filename: `MobyDick_A3_Report.pdf`. All four members must participate in a public/unlisted video titled `CO3133-Semester-261 – Group MobyDick – Assignment 3`, including modality support/conflict discussion. Include AI disclosure in the final report.
