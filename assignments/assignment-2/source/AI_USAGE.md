@@ -56,7 +56,7 @@ Google Gemini (2026 release) was used during M1, M2, and M3, as confirmed by the
 ---
 
 ## Record 5: Final Report Consistency and Layout Review
-- **Tool name and version:** OpenAI Codex (model/version not recorded)
+- **Tool name and version:** OpenAI Codex (GPT-6.1 Sol)
 - **Member who used it:** Quach Kien Long
 - **Time or development stage:** Final report review and deliverable preparation
 - **Purpose:** Supporting academic editing and consistent template, table, and figure formatting; checking report tables and narrative claims against repository outputs; reviewing disclosure and PDF layout; and recommending corrections for the report author.

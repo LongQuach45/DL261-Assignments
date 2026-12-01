@@ -47,28 +47,28 @@ export const external = {
 export const aiSummaries = [
   {
     assignment: "Assignment 1",
-    tool: "Google Gemini + OpenAI Codex",
+    tool: "Google Gemini + OpenAI Codex (GPT-6.1 Sol)",
     summary: "Four documented Gemini uses supported visualizations, CSV formatting, robustness analysis, and report typesetting; Codex assisted with final-report consistency and publication review.",
     verification: "Verified against official documentation, generated outputs, committed result CSVs, and the rendered final report.",
     href: external.a1Ai
   },
   {
     assignment: "Assignment 2",
-    tool: "Google Gemini + OpenAI Codex",
+    tool: "Google Gemini + OpenAI Codex (GPT-6.1 Sol)",
     summary: "Gemini use is confirmed across M1–M3, with four detailed M2/M3 records for implementation and analysis. Codex assisted with final-report editing, consistency checks, and layout review.",
     verification: "Verified against official documentation, manifests, committed result CSVs, repository metadata, and the rendered final report.",
     href: external.a2Ai
   },
   {
     assignment: "Assignment 3",
-    tool: "OpenAI Codex (model/version not recorded)",
-    summary: "Assisted the ABO proposal, data audit, multimodal implementation, tests, experiment execution, analysis and website presentation.",
-    verification: "Automated checks and measured run artifacts are recorded; final student review remains pending.",
+    tool: "Google Gemini + OpenAI Codex (GPT-6.1 Sol)",
+    summary: "Four group-confirmed Gemini records cover Le Quoc Binh—data/EDA; Quach Kien Long—models/training and MPS compute; Le Thanh Lam—ablation/modality analysis; To Nha Vy—qualitative results/documentation. A separate Codex record covers implementation, experiment execution, testing and repository review.",
+    verification: "Source documentation, manifests, predictions, checkpoint hashes, CSVs, tests and local builds support recorded project checks.",
     href: external.a3Ai
   },
   {
     assignment: "Course website",
-    tool: "OpenAI Codex (model/version not recorded)",
+    tool: "OpenAI Codex (GPT-6.1 Sol)",
     summary: "Supported website structure, content presentation, and static-site implementation.",
     verification: "Student review against the handbook, repository artifacts, local builds, and deployed-page checks.",
     href: external.rootAi

@@ -117,6 +117,10 @@ Feature extraction is a shared cost, reported separately from head training. MPS
 
 Checkpoints: `checkpoints/<model>_seed<seed>_best.pth`. Reconstruct using the recorded manifest, pretrained revisions, dependency lock and training commands. Each run records source commit, configuration, logs and checkpoint hash; evaluation reloads and checks predictions.
 
+## Academic Integrity and AI Usage Disclosure
+
+[`AI_USAGE.md`](AI_USAGE.md) follows the A1/A2 pattern: four group-confirmed Google Gemini records for Le Quoc Binh—data/EDA; Quach Kien Long—models/training and compute on Apple M4 Max/MPS; Le Thanh Lam—ablation/modality analysis; To Nha Vy—qualitative results/documentation. A fifth record documents Quach Kien Long's OpenAI Codex (GPT-6.1 Sol) use for implementation, experiment execution, testing and repository review. Source documentation, manifests, predictions, checkpoint hashes, CSVs, tests and local builds support the recorded project checks.
+
 ## License and final deliverables
 
 ABO images/listings: © Amazon.com, [CC BY 4.0](https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/LICENSE-CC-BY-4.0.txt). Dataset: Collins et al., *ABO: Dataset and Benchmarks for Real-World 3D Object Understanding*, CVPR 2022. [Official source](https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/index.html). Figures resize/arrange source images and add annotations. Architecture citations appear in the [proposal](../proposal/dataset.md#references).

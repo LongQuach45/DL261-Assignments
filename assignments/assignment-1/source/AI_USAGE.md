@@ -54,7 +54,7 @@
 ---
 
 ## Record 5: Final Report Consistency and Layout Review
-- **Tool name and version:** OpenAI Codex (model/version not recorded)
+- **Tool name and version:** OpenAI Codex (GPT-6.1 Sol)
 - **Member who used it:** Quach Kien Long
 - **Time or development stage:** Final report review and repository publication
 - **Purpose:** Checking report tables and narrative claims against repository CSV outputs, identifying stale values and provenance notes, reviewing PDF layout, and preparing consistent public deliverable links.

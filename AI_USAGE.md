@@ -4,14 +4,14 @@ This repository keeps course-level AI-use information here and detailed assignme
 
 ## Shared Course-Level Summary
 
-- Assignment 1: four Google Gemini-assisted visualization, CSV, robustness, and report-formatting tasks plus one OpenAI Codex-assisted final-report consistency review are documented in [assignment-1/source/AI_USAGE.md](assignments/assignment-1/source/AI_USAGE.md).
-- Assignment 2: Google Gemini use during M1, M2, and M3 is confirmed. Four detailed M2/M3 records cover integrity auditing, CUDA measurements, Grad-CAM, qualitative analysis, and report formatting; an additional OpenAI Codex record covers final-report editing and consistency review. See [assignment-2/source/AI_USAGE.md](assignments/assignment-2/source/AI_USAGE.md).
+- Assignment 1: four Google Gemini-assisted visualization, CSV, robustness, and report-formatting tasks plus one OpenAI Codex (GPT-6.1 Sol)-assisted final-report consistency review are documented in [assignment-1/source/AI_USAGE.md](assignments/assignment-1/source/AI_USAGE.md).
+- Assignment 2: Google Gemini use during M1, M2, and M3 is confirmed. Four detailed M2/M3 records cover integrity auditing, CUDA measurements, Grad-CAM, qualitative analysis, and report formatting; an additional OpenAI Codex (GPT-6.1 Sol) record covers final-report editing and consistency review. See [assignment-2/source/AI_USAGE.md](assignments/assignment-2/source/AI_USAGE.md).
 
-- Assignment 3: OpenAI Codex assisted the ABO proposal, paired-data audit, implementation, testing, experiments and result presentation. See [assignment-3/source/AI_USAGE.md](assignments/assignment-3/source/AI_USAGE.md). Automated verification is distinguished from pending final student review.
+- Assignment 3: four group-confirmed Google Gemini records cover Le Quoc Binh—data/EDA; Quach Kien Long—models/training and MPS compute; Le Thanh Lam—ablation/modality analysis; To Nha Vy—qualitative results/documentation. A separate OpenAI Codex (GPT-6.1 Sol) record covers implementation, experiment execution, testing and repository review. See [assignment-3/source/AI_USAGE.md](assignments/assignment-3/source/AI_USAGE.md). Recorded project checks use source documentation, manifests, predictions, checkpoint hashes, CSVs, tests and local builds.
 
 ## Course Website Record
 
-- Tool name and version/model if known: OpenAI Codex; model/version not recorded.
+- Tool name and version/model if known: OpenAI Codex (GPT-6.1 Sol).
 - Member who used it: Quach Kien Long.
 - Time or development stage: GitHub Pages redesign and public-deliverable presentation.
 - Purpose: Compare the existing course website with a public benchmark, migrate the site to Astro and Tailwind CSS, surface verified A1/A2 result artifacts, and preserve handbook-required content.

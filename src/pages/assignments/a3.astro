@@ -4,7 +4,7 @@ import AssignmentIdentity from "../../components/AssignmentIdentity.astro";
 import MetricCard from "../../components/MetricCard.astro";
 import ResultTable from "../../components/ResultTable.astro";
 import Figure from "../../components/Figure.astro";
-import { external } from "../../data/site";
+import { external, aiSummaries } from "../../data/site";
 import { percent, readCsv } from "../../lib/csv";
 import metadata from "../../../assignments/assignment-3/source/reproducibility.json";
 import audit from "../../../assignments/assignment-3/source/manifests/reproducibility_metadata.json";
@@ -22,6 +22,7 @@ const compute = readCsv("assignments/assignment-3/source/results/compute_summary
 const interaction = readCsv("assignments/assignment-3/source/results/modality_interaction_summary.csv", ["Group","Count","Rate"]);
 const ablation = results.filter((r) => ["gated","fixed_gate"].includes(r.Model));
 const gated = results.find((r) => r.Model === "gated")!;
+const aiRecord = aiSummaries.find((entry) => entry.assignment === "Assignment 3")!;
 const fixed = results.find((r) => r.Model === "fixed_gate")!;
 const meanFor = (model: string) => aggregates.find((r) => r.Model === model)!;
 const taxonomy = readCsv("assignments/assignment-3/source/results/error_taxonomy_gated.csv", ["Group","Count"]);
@@ -108,7 +109,7 @@ const split = ["train","validation","test"].map((s) => integer(String(metadata.d
       </section>
       <section class="article-section">
         <h2>Assignment-specific AI Usage Disclosure</h2>
-        <p>OpenAI Codex assisted the proposal, data audit, implementation, testing, experiment execution, analysis and website presentation. Automated verification and measured artifacts are recorded separately from pending final student review. <a href={external.a3Ai}>Read the detailed disclosure</a>.</p>
+        <p><strong>{aiRecord.tool}.</strong> {aiRecord.summary} {aiRecord.verification} <a href={external.a3Ai}>Read the detailed disclosure</a>.</p>
       </section>
     </article>
     <aside class="side-stack"><section class="resource-card">
