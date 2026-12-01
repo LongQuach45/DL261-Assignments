@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "checked_at_utc": "2026-12-01T19:10:16.220746+00:00",
+  "checked_at_utc": "2026-12-01T19:24:05.311235+00:00",
   "renderer": "report_figures.py",
-  "renderer_sha256": "6ff97555c59ac8b6996fb3c8bff630519dcb983a17a7dddefe4ab2054ad43990",
+  "renderer_sha256": "1c225e0bdbb332ddb6f412dfdcb6492ea9fe3cae502a226eb01bd0a048eabe84",
   "physical_width_inches": 6.4,
   "png_dpi": 300,
   "figures": {
@@ -25,9 +25,9 @@
       "embedded_fonts": true
     },
     "token_attribution_comparison": {
-      "png_sha256": "3edf76e3c61ae0bdfa779e1f25cd61cf856f5b14d675118ae050a044589b4fc9",
-      "pdf_sha256": "1e5b185f3ecc32f04610c127f656449b18c6f5814e2bbbe477febe1d6b5d7a54",
-      "pdf_page_size": "460.8 x 520.56 pts",
+      "png_sha256": "5fc59012a841c982d2bb67b52864bf4f234ba58eaf00e76f7da3dfd740be65fe",
+      "pdf_sha256": "858b62b6b340323d1487e55fca76815df8794fbd6a35f784902bb37ae529278f",
+      "pdf_page_size": "460.8 x 402.48 pts",
       "embedded_fonts": true
     }
   },
@@ -50,11 +50,13 @@
   "protected_study_artifacts_unchanged": 37,
   "saved_attributions_and_predictions_unchanged": true,
   "training_performed": false,
-  "layout_revision": "Compact EDA and modality-conflict rows with smaller thumbnails and unchanged font sizes",
+  "layout_revision": "Compact EDA, modality-conflict and token-attribution rows; unchanged font sizes",
   "followup_other_result_files_unchanged": 127,
   "compact_other_result_files_unchanged": 129,
   "figure_height_inches": {
     "eda_samples": 3.84,
-    "modality_conflict": 4.35
-  }
+    "modality_conflict": 4.35,
+    "token_attribution_comparison": 5.59
+  },
+  "token_other_result_files_unchanged": 129
 }

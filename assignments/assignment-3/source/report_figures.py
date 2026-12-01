@@ -216,32 +216,32 @@ def plot_tokens(examples, tokens, predictions, path):
             x += width
         layouts.append((row, paired, positions, line+1))
     plt.close(probe)
-    heights = [.45 + 2*max(.39, count*.23+.12) for _, _, _, count in layouts]
-    height = sum(heights) + .70
+    heights = [.36 + 2*max(.29, count*.19+.03) for _, _, _, count in layouts]
+    height = sum(heights) + .65
     fig = canvas(height)
-    y = .17
+    y = .14
     for i, ((row, paired, positions, count), block_height) in enumerate(zip(layouts, heights)):
         label(fig, .12, y,
               f'({chr(97+i)}) {CASES.get(row["case"], row["case"])} · {row["item_id"]}',
               8.5, weight='bold')
-        label(fig, .12, y+.18, f'True: {row["label"].title()} · Shared target: {row["target"].title()}',
+        label(fig, .12, y+.16, f'True: {row["label"].title()} · Shared target: {row["target"].title()}',
               7.6, color=MUTED)
-        row_height = max(.39, count*.23+.12)
+        row_height = max(.29, count*.19+.03)
         for j, kind in enumerate(['text_only', 'gated']):
-            row_y = y+.41+j*row_height
+            row_y = y+.33+j*row_height
             p = predictions[kind][row['item_id']]
             label(fig, .12, row_y, 'Text only' if j == 0 else 'Gated fusion', 8.2, weight='bold')
-            label(fig, .12, row_y+.16, f'{p["pred_label"].title()} ({float(p["confidence"]):.3f})', 7.4, color=MUTED)
+            label(fig, .12, row_y+.14, f'{p["pred_label"].title()} ({float(p["confidence"]):.3f})', 7.4, color=MUTED)
             scale = max((abs(value) for _, value in paired[kind]), default=1) or 1
             for (word, value), (x, line) in zip(paired[kind], positions):
                 normalized = value/scale
-                label(fig, 1.43+x, row_y+line*.23, word, 9, va='center',
+                label(fig, 1.43+x, row_y+line*.19, word, 9, va='center',
                       color='white' if abs(normalized) > .65 else '#132233',
                       bbox=dict(facecolor=plt.get_cmap('RdBu_r')(.5+.5*normalized),
                                 edgecolor='none', boxstyle='round,pad=0.18'))
         y += block_height
         rule(fig, y-.13)
-    bar = fig.add_axes([.31, .071, .38, .015])
+    bar = fig.add_axes([.31, .45/height, .38, .065/height])
     cb = fig.colorbar(plt.cm.ScalarMappable(norm=Normalize(-1, 1), cmap='RdBu_r'), cax=bar, orientation='horizontal')
     cb.ax.tick_params(labelsize=6.5, length=2, pad=1)
     label(fig, WIDTH/2, height-.25, 'Signed target-logit contribution · blue negative / red positive · relative within each model',
