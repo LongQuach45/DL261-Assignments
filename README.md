@@ -35,6 +35,7 @@ npm run verify
 
 - [Assignment 1 — Watch on YouTube](https://youtu.be/Wbq5g0MIwDk)
 - [Assignment 2 — Watch on YouTube](https://www.youtube.com/watch?v=HHNRGS3sljo)
+- [Assignment 3 — Watch on YouTube](https://youtu.be/Ei2-dk5hp_8)
 
 ## Assignment Reproduction
 
@@ -44,7 +45,7 @@ Each completed assignment contains its own installation, data preparation, train
 - [Assignment 2 source README](assignments/assignment-2/source/README.md)
 - [Assignment 2 Dataset Proposal](assignments/assignment-2/proposal/dataset.md)
 - [Assignment 3 source README](assignments/assignment-3/source/README.md)
-- [Assignment 3 Dataset Proposal](assignments/assignment-3/proposal/dataset.md) — approved
+- [Assignment 3 Dataset Proposal](assignments/assignment-3/proposal/dataset.md)
 
 ## AI Usage
 

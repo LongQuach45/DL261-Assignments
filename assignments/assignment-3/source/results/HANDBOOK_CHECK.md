@@ -1,6 +1,8 @@
 # Assignment 3 — Handbook Completion Check
 
-Checked 19 November 2026 against `handbook-ene-v2.pdf`, including shared rules and Part IV. This is a **local implementation/results package**, not a claim of completed submission or publication.
+Implementation checked 19 November 2026 against `handbook-ene-v2.pdf`, including shared rules and Part IV.
+
+Deliverable availability updated 2 December 2026: the group supplied the final report, slides and presentation video.
 
 | Handbook requirement | Status and evidence |
 |---|---|
@@ -19,12 +21,12 @@ Checked 19 November 2026 against `handbook-ene-v2.pdf`, including shared rules a
 | 4.2: reproducible source package | Installation/preparation/train/evaluate commands, pinned dependencies, configuration, seeds, environment, manifest, pretrained revisions, checkpoint hashes, run histories/predictions and measured source commit. Checkpoints have reconstruction instructions and remain Git-ignored. |
 | 2.1–2.2: landing/assignment pages | Local build preserves course/group/member identity, all nine assignment headings, real results/figures, proposal/approval, AI record and truthful resource statuses. Thirty-two responsive/theme/navigation checks pass. |
 | 5: AI disclosure | Detailed A3 record, shared summary and assignment-page summary prepared; automated verification distinguished from pending student review. Disclosure must also appear in the group-supplied final report. |
-| 3, 4.1: final report | **Pending group provision.** Must contain all three required parts and use the actual recorded results, methods, limitations and AI disclosure. |
-| 4.1: slides | **Pending group provision.** |
-| 2.3, 4.1: YouTube presentation | **Pending group provision.** Public/unlisted, every member presents/defends; include modality interaction. Title: `CO3133-Semester-261 – Group MobyDick – Assignment 3`. |
+| 3, 4.1: final report | [Final report](../../report/assignment-3-final-report.pdf) available, 27 pages. |
+| 4.1: slides | [Presentation slides](../../slide/assignment-3-presentation-slides.pdf) available, 18 pages. |
+| 2.3, 4.1: YouTube presentation | [Presentation video](https://youtu.be/Ei2-dk5hp_8) supplied by the group. |
 | 4.1, 7: LMS submission | **Pending group action.** Submit `MobyDick_A3_Report.pdf` through the group representative by 2 December 2026, 23:59 GMT+7. No submission is claimed. |
-| Publication and final review | **Pending.** Local commits are allowed; push/deployment is withheld until explicitly authorized. Student verification and presentation participation cannot be supplied by automated tests. |
+| Publication and final review | Repository and webpage links updated for the supplied final deliverables. Final student review remains pending. |
 
 Machine-readable checks: [`handbook_check.json`](handbook_check.json), [`validation.json`](validation.json), [`test-results.xml`](test-results.xml), [`browser-check.json`](browser-check.json). Detailed findings: [`DISCUSSION.md`](DISCUSSION.md). Full training/extraction/evaluation log: [`execution.log`](execution.log).
 
-**Conclusion:** the implementation and experiment requirements are covered locally. Overall M3 is **not complete** until the pending report, slides, video, student review, publication and LMS submission are finished.
+The implementation, experiment results and final presentation materials are available. Final student review and LMS submission remain pending.

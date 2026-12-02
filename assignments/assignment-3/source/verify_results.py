@@ -107,15 +107,21 @@ def verify(root=ROOT):
         for name in ['gradcam_comparison.png', 'token_attribution_comparison.png']:
             with Image.open(root / 'results' / name) as image:
                 image.verify()
-    report = dict(status='Automated implementation/results checks passed; overall M3 deliverables incomplete',
+    deliverables = {
+        'Final report PDF': (root.parent / 'report/assignment-3-final-report.pdf').is_file(),
+        'Presentation slides PDF': (root.parent / 'slide/assignment-3-presentation-slides.pdf').is_file(),
+        'YouTube presentation link': (root.parent / 'video/README.md').is_file()
+            and 'https://youtu.be/' in (root.parent / 'video/README.md').read_text(),
+    }
+    report = dict(status='Automated implementation/results checks passed; final review and submission pending',
         paired_samples=len(rows), test_samples=len(test), configurations=len(config['models']), runs=len(summaries),
         completed=['Pair/data audit', 'Leakage-aware split', 'Two unimodal baselines', 'Simple and improved fusion',
             'Gate ablation', 'Three seeds', 'Accuracy/macro-F1', 'Per-class metrics/curves/confusion matrices',
             'Qualitative predictions', 'Modality interactions', 'Missing-modality diagnostics', 'Compute cost',
             'Source/configuration/checkpoint/log provenance', 'Reconstruction instructions'],
-        pending=['Final student verification', 'Final report with three required parts and AI disclosure',
-            'Presentation slides', 'Public/unlisted YouTube presentation involving all four members',
-            'LMS submission: MobyDick_A3_Report.pdf'],
+        available_deliverables=[name for name, available in deliverables.items() if available],
+        pending=['Final student verification', 'LMS submission: MobyDick_A3_Report.pdf']
+            + [name for name, available in deliverables.items() if not available],
         note='Website build, link checks and unit tests have separate execution records; no publication or submission is implied.')
     if attribution_file.exists():
         report['completed'].append('Post-training image Grad-CAM and text integrated-gradients attribution')

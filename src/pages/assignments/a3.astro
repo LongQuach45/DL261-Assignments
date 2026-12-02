@@ -37,7 +37,7 @@ const split = ["train","validation","test"].map((s) => integer(String(metadata.d
 <BaseLayout title="Assignment 3" description="Measured ABO image–text classification experiments for CO3133 Assignment 3." current="a3">
   <section class="shell page-hero">
     <p class="eyebrow">Assignment 3 · Image–text classification</p>
-    <div class="page-status"><span class="status status-complete">Implementation and results available</span><small>Report, slides and video pending</small></div>
+    <div class="page-status"><span class="status status-complete">Deliverables available</span><small>Report, slides and presentation video</small></div>
     <h1>Multimodal Deep Learning</h1>
     <p class="page-lead">ABO product classification from original catalog images and English titles: frozen unimodal encoders, concatenation and controlled gated fusion.</p>
   </section>
@@ -104,7 +104,7 @@ const split = ["train","validation","test"].map((s) => integer(String(metadata.d
         <p>Per-class precision, recall, F1, support, confused-pair frequencies and reproducible error-group counts accompany the runs. Follow-up ideas include accessory-aware analysis, training-only seating examples and fusion calibration; none is claimed as a tested improvement here.</p>
         <Figure src={examples} alt="Confident correct, difficult correct and failed gated-fusion predictions with original titles" caption="Seed-42 qualitative prediction grid. Images © Amazon.com, CC BY 4.0; arranged with titles, labels and predictions." />
         <h3>Image and text attribution</h3>
-        <p>Five shared test pairs cover agreement, rescue in both directions, and furniture/swatch failures. Every panel in a row targets the gated model’s predicted-class logit. <a href="https://arxiv.org/abs/1610.02391">Grad-CAM</a> compares image-only and fusion image evidence; <a href="https://arxiv.org/abs/1703.01365">integrated gradients</a> compares text-only and fusion title-token contributions, with the companion modality held fixed.</p>
+        <p>Five shared test pairs cover agreement, rescue in both directions, and furniture/swatch failures. Every example targets the gated model’s predicted-class logit. <a href="https://arxiv.org/abs/1610.02391">Grad-CAM</a> compares image-only and fusion image evidence; <a href="https://arxiv.org/abs/1703.01365">integrated gradients</a> compares text-only and fusion title-token contributions, with the companion modality held fixed.</p>
         <p>Text attribution uses a PAD-word-embedding baseline with special tokens, attention masks and positions fixed. Color scales are relative within panels. The saved checkpoints are reused without training; the analysis checks prediction agreement, integration completeness and unchanged model/experiment artifacts.</p>
         <div class="result-grid">
           <Figure src={gradcam} alt="Shared ABO test images with image-only and gated-fusion Grad-CAM overlays for agreement, rescue and failure cases" caption="Positive target-logit Grad-CAM evidence, normalized per panel. Images © Amazon.com / ABO / CC BY 4.0; resized and annotated." />
@@ -115,7 +115,7 @@ const split = ["train","validation","test"].map((s) => integer(String(metadata.d
       <section class="article-section">
         <h2>Limitations and conclusion</h2>
         <p>The study covers five imbalanced product types, English titles, frozen encoders, one family-aware split and three training seeds. Titles may directly reveal product type. Conservative duplicate grouping can remove valid cross-category examples; semantic checks are sampled. MPS results may differ numerically across runtime/device versions.</p>
-        <p>Implementation, recorded experiments and reconstruction instructions are available. Report, slides, video and LMS submission are pending.</p>
+        <p>Source code, recorded experiments, reconstruction instructions, the <a href={external.a3Report}>final report</a>, <a href={external.a3Slides}>presentation slides</a> and <a href={external.a3Video}>presentation video</a> are available.</p>
       </section>
       <section class="article-section">
         <h2>Assignment-specific AI Usage Disclosure</h2>
@@ -130,7 +130,9 @@ const split = ["train","validation","test"].map((s) => integer(String(metadata.d
       <a class="resource-link" href={external.a3Results}><span>Results and experiment logs</span><b>Open ↗</b></a>
       <a class="resource-link" href={external.a3Metadata}><span>Reproducibility metadata</span><b>Open ↗</b></a>
       <a class="resource-link" href={external.a3Ai}><span>AI disclosure</span><b>Open ↗</b></a>
-      <div class="pending">Final report · pending</div><div class="pending">Slides · pending</div><div class="pending">YouTube video · pending</div>
+      <a class="resource-link" href={external.a3Report}><span>Final report</span><b>Open ↗</b></a>
+      <a class="resource-link" href={external.a3Slides}><span>Presentation slides</span><b>Open ↗</b></a>
+      <a class="resource-link" href={external.a3Video}><span>Presentation video</span><b>Watch ↗</b></a>
     </section></aside>
   </section>
 </BaseLayout>

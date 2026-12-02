@@ -1,5 +1,5 @@
 {
-  "status": "Automated implementation/results checks passed; overall M3 deliverables incomplete",
+  "status": "Automated implementation/results checks passed; final review and submission pending",
   "paired_samples": 5851,
   "test_samples": 697,
   "configurations": 5,
@@ -21,11 +21,13 @@
     "Reconstruction instructions",
     "Post-training image Grad-CAM and text integrated-gradients attribution"
   ],
+  "available_deliverables": [
+    "Final report PDF",
+    "Presentation slides PDF",
+    "YouTube presentation link"
+  ],
   "pending": [
     "Final student verification",
-    "Final report with three required parts and AI disclosure",
-    "Presentation slides",
-    "Public/unlisted YouTube presentation involving all four members",
     "LMS submission: MobyDick_A3_Report.pdf"
   ],
   "note": "Website build, link checks and unit tests have separate execution records; no publication or submission is implied."

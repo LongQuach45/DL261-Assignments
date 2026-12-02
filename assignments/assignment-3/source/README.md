@@ -153,4 +153,8 @@ Checkpoints: `checkpoints/<model>_seed<seed>_best.pth`. Reconstruct using the re
 
 ABO images/listings: © Amazon.com, [CC BY 4.0](https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/LICENSE-CC-BY-4.0.txt). Dataset: Collins et al., *ABO: Dataset and Benchmarks for Real-World 3D Object Understanding*, CVPR 2022. [Official source](https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/index.html). Figures resize/arrange source images and add annotations. Architecture citations appear in the [proposal](../proposal/dataset.md#references).
 
-**Report, slides, YouTube presentation and LMS submission:** pending. LMS report filename: `MobyDick_A3_Report.pdf`. All four members must participate in a public/unlisted video titled `CO3133-Semester-261 – Group MobyDick – Assignment 3`, including modality support/conflict discussion. Include AI disclosure in the final report.
+- [Final report](../report/assignment-3-final-report.pdf)
+- [Presentation slides](../slide/assignment-3-presentation-slides.pdf)
+- [Presentation video](https://youtu.be/Ei2-dk5hp_8)
+
+LMS submission remains pending. Use `MobyDick_A3_Report.pdf` as the LMS report filename.

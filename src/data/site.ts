@@ -41,6 +41,9 @@ export const external = {
   a3Results: `${site.repository}/tree/main/assignments/assignment-3/source/results`,
   a3Metadata: `${site.repository}/blob/main/assignments/assignment-3/source/reproducibility.json`,
   a3Ai: `${site.repository}/blob/main/assignments/assignment-3/source/AI_USAGE.md`,
+  a3Report: `${site.repository}/blob/main/assignments/assignment-3/report/assignment-3-final-report.pdf`,
+  a3Slides: `${site.repository}/blob/main/assignments/assignment-3/slide/assignment-3-presentation-slides.pdf`,
+  a3Video: "https://youtu.be/Ei2-dk5hp_8",
   rootAi: `${site.repository}/blob/main/AI_USAGE.md`
 } as const;
 

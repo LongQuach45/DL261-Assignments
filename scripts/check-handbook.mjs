@@ -69,13 +69,21 @@ if (!a2.includes(">Approved</span>")) {
 }
 
 const a3 = readFileSync(resolve(root, "dist/assignments/a3.html"), "utf8");
-for (const field of ["Implementation and results available", "Amazon Berkeley Objects", "Approved", "CC BY 4.0", "DistilBERT", "three seeds", "Final report · pending", "Slides · pending", "YouTube video · pending"]) {
+for (const field of ["Deliverables available", "Amazon Berkeley Objects", "Approved", "CC BY 4.0", "DistilBERT", "three seeds", "https://youtu.be/Ei2-dk5hp_8"]) {
   if (!a3.includes(field)) throw new Error("Assignment 3 page is missing: " + field);
 }
 const repository = "https://github.com/LongQuach45/DL261-Assignments/blob/main/";
-for (const path of ["assignments/assignment-3/proposal/dataset.md", "assignments/assignment-3/source/README.md", "assignments/assignment-3/source/AI_USAGE.md"]) {
+for (const path of ["assignments/assignment-3/proposal/dataset.md", "assignments/assignment-3/source/README.md", "assignments/assignment-3/source/AI_USAGE.md", "assignments/assignment-3/report/assignment-3-final-report.pdf", "assignments/assignment-3/slide/assignment-3-presentation-slides.pdf"]) {
   if (!existsSync(resolve(root, path)) || !a3.includes(`href="${repository}${path}"`)) {
     throw new Error(`Missing Assignment 3 artifact or rendered repository link: ${path}`);
+  }
+}
+if (/Report, slides and video pending|Final report · pending|Slides · pending|YouTube video · pending/.test(a3)) {
+  throw new Error("Assignment 3 retains a pending status for an available deliverable");
+}
+for (const path of ["README.md", "assignments/assignment-3/source/README.md", "assignments/assignment-3/video/README.md"]) {
+  if (!readFileSync(resolve(root, path), "utf8").includes("https://youtu.be/Ei2-dk5hp_8")) {
+    throw new Error(`Missing Assignment 3 presentation video link: ${path}`);
   }
 }
 for (const file of ["dist/index.html", "dist/ai-usage.html"]) {
